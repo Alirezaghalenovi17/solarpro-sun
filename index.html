@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solarpro(alirezaghn)sun | فرم جامع بازدید پروژه خورشیدی و ماشین‌حساب</title>
+<meta name="theme-color" content="#174b3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Solarpro(alirezaghn)sun">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{--main:#174b3b;--light:#edf5f1;--line:#d8e2dc;--text:#202a25;--accent:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:var(--main);color:white;padding:22px 16px}
+header h1{font-size:21px;margin:0 0 5px}
+header p{font-size:13px;margin:0;opacity:.9}
+main{max-width:980px;margin:18px auto;padding:0 12px}
+section,.toolbar{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;color:var(--main);margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:14px;margin:16px 0 8px;color:#315b49}
+.note{font-size:12px;color:#5b6a61;background:var(--light);padding:9px 11px;border-radius:8px;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd7cf;border-radius:8px;font:inherit;font-size:13px;background:white;color:var(--text)}
+textarea{min-height:75px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto}
+.checks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}
+.checks label{font-weight:normal;display:flex;align-items:center;gap:6px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px;text-align:right}
+th{background:var(--light)}
+td input,td select{min-width:75px;padding:7px}
+button{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;background:var(--main);color:white}
+button.secondary{background:#e8efeb;color:#244b3b;border:1px solid var(--line)}
+button.accent{background:var(--accent);color:white;font-weight:bold}
+button.danger{background:#9b3939}
+button.small{padding:5px 9px;font-size:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0000000c;align-items:center}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab-btn{flex:1;padding:12px;font-size:14px;font-weight:bold;background:white;color:var(--main);border:2px solid var(--line);border-radius:10px}
+.tab-btn.active{background:var(--main);color:white;border-color:var(--main)}
+.status{font-size:12px;color:#315b49;margin-right:auto;align-self:center}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin-top:10px}
+.photo{border:1px solid var(--line);border-radius:8px;padding:6px;font-size:11px}
+.photo img{width:100%;height:105px;object-fit:cover;border-radius:5px}
+.photo button{margin-top:5px}
+.photo-box{margin-top:12px;padding:10px;border:1px dashed #aebfb4;border-radius:9px}
+.photo-box input{border:0;padding:5px}
+footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
+
+/* استایل ماشین حساب خورشیدی */
+.calc-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.res-box{background:var(--light);border:1px solid #c3d8ce;border-radius:10px;padding:12px;text-align:center}
+.res-box .t{font-size:12px;color:#4a5d53}
+.res-box .v{font-size:20px;font-weight:bold;color:var(--main);margin:3px 0}
+.res-box .u{font-size:11px;color:#66786e}
+.res-box.hi{background:var(--main);color:white;border-color:var(--main)}
+.res-box.hi .t,.res-box.hi .u{color:#d5e8df}
+.res-box.hi .v{color:#fbbf24}
+
+/* قالب گزارش خروجی PDF (مخفی در حالت عادی، نمایان فقط در پرینت/PDF) */
+#pdf-report-template{display:none}
+
+@media(max-width:650px){
+ .grid,.grid-3,.calc-results{grid-template-columns:1fr}
+ .toolbar{position:static}
+ .toolbar button{flex:1}
+ .full{grid-column:auto}
+ section{padding:12px}
+}
+
+@media print{
+ @page{size:A4;margin:13mm 11mm}
+ body{background:white;font-size:10pt;line-height:1.65;color:#1c2621;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,main,footer,.no-print{display:none!important}
+ #pdf-report-template{display:block!important;width:100%}
+ .rpt-header{background:linear-gradient(135deg,#174b3b 0%,#236852 100%)!important;color:#ffffff!important;padding:14px 16px;border-radius:8px;margin-bottom:12px;border-bottom:4px solid #d97706!important;display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .rpt-header-main{text-align:right}
+ .rpt-header h1{font-size:14.5pt;color:#ffffff!important;margin:0 0 4px}
+ .rpt-header p{font-size:9pt;margin:0;color:#e6f2ec!important}
+ .rpt-badge{background:#d97706!important;color:#ffffff!important;padding:5px 10px;border-radius:6px;font-size:8.5pt;font-weight:bold;white-space:nowrap}
+ .rpt-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+ .rpt-kpi{border:1px solid #c6dad0;border-top:3px solid #174b3b;border-radius:6px;padding:7px 8px;background:#f7fbf9!important;text-align:center}
+ .rpt-kpi.amber{border-top-color:#d97706;background:#fffaf2!important}
+ .rpt-kpi .k-lbl{font-size:8.2pt;color:#4f6158}
+ .rpt-kpi .k-val{font-size:12.5pt;font-weight:bold;color:#174b3b;margin:2px 0}
+ .rpt-kpi.amber .k-val{color:#b45309}
+ .rpt-kpi .k-sub{font-size:8pt;color:#6c7d74}
+ .rpt-sec{margin-bottom:14px;page-break-inside:auto}
+ .rpt-sec-title{background:#174b3b!important;color:#ffffff!important;padding:6px 12px;font-size:11pt;font-weight:bold;border-radius:5px;border-right:5px solid #f59e0b!important;margin:12px 0 8px;page-break-after:avoid}
+ .rpt-sub-title{font-size:10pt;font-weight:bold;color:#174b3b;background:#eef6f1!important;border-right:3px solid #2b7a60;padding:3px 8px;border-radius:3px;margin:9px 0 6px;page-break-after:avoid}
+ .rpt-table{width:100%;border-collapse:collapse;font-size:9pt;margin:5px 0 10px}
+ .rpt-table th,.rpt-table td{border:1px solid #9eb5aa;padding:5px 7px;text-align:right;vertical-align:top}
+ .rpt-table th{background:#e3efe8!important;font-weight:bold;color:#143d30}
+ .rpt-table tr:nth-child(even) td{background:#fafdfb!important}
+ .rpt-kv{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:8px}
+ .rpt-kv td{border:1px solid #b4c7bd;padding:4.5px 7px;width:50%}
+ .rpt-kv td:nth-child(odd){background:#f9fcfa!important}
+ .rpt-kv td b{color:#174b3b}
+ .rpt-formula{font-family:Consolas,monospace;direction:ltr;text-align:left;background:#f2f6f4!important;border:1px dashed #6b907f;border-left:4px solid #174b3b;padding:5px 9px;font-size:8.8pt;margin:5px 0 8px;color:#15362b;border-radius:4px}
+ .rpt-box{border:1px solid #b4c7bd;border-right:3px solid #174b3b;padding:7px 10px;border-radius:5px;background:#fcfefd!important;font-size:9.2pt;white-space:pre-wrap;margin-bottom:8px}
+ .rpt-verdict{background:#ecfdf5!important;border:1.5px solid #10b981;color:#065f46;padding:7px 10px;border-radius:6px;font-size:9.5pt;font-weight:bold;margin-bottom:8px}
+ .rpt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+ .rpt-photo-item{border:1px solid #b4c7bd;border-radius:5px;padding:5px;text-align:center;font-size:8.2pt;background:#f9fcfa!important;break-inside:avoid}
+ .rpt-photo-item img{width:100%;height:105px;object-fit:contain;background:#fff;border-radius:3px}
+ .rpt-signs{width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid}
+ .rpt-signs th{background:#174b3b!important;color:#fff!important;border:1px solid #174b3b;padding:6px;font-size:9pt;text-align:center;width:33.3%}
+ .rpt-signs td{border:1px solid #9eb5aa;padding:10px;text-align:center;width:33.3%;height:68px;vertical-align:top;font-size:9pt;background:#fcfefd!important}
+ .rpt-footer-note{margin-top:12px;padding-top:6px;border-top:1px solid #c6dad0;font-size:8pt;color:#5a6c63;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>فرم جامع بازدید پروژه خورشیدی و ماشین‌حساب</h1>
+ <p>برداشت اطلاعات فنی و اجرایی محل + محاسبه سیستم خورشیدی و تولید گزارش فنی PDF</p>
+</header>
+
+<main>
+<div class="toolbar no-print">
+ <button type="button" onclick="saveProject()">ذخیره اطلاعات</button>
+ <button type="button" class="secondary" onclick="exportBackup()">دریافت فایل پشتیبان</button>
+ <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button>
+ <button type="button" class="accent" onclick="generatePdfReport()">چاپ / ذخیره PDF (گزارش فنی)</button>
+ <button type="button" class="danger" onclick="newProject()">پروژه جدید</button>
+ <button type="button" id="installAppBtn" style="display:none;background:#0f766e" onclick="installPWA()">نصب اپلیکیشن روی گوشی</button>
+ <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
+ <span class="status" id="saveStatus">ذخیره خودکار فعال است</span>
+</div>
+
+<!-- تب جابه‌جایی بین دو بخش اصلی -->
+<div class="tabs no-print">
+ <button type="button" class="tab-btn active" id="tab-survey-btn" onclick="showTab('survey')">۱. فرم جامع بازدید پروژه</button>
+ <button type="button" class="tab-btn" id="tab-calc-btn" onclick="showTab('calc')">۲. ماشین‌حساب خورشیدی</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- بخش اول: فرم جامع بازدید پروژه (دقیقاً فایل خودت)         -->
+<!-- ========================================================= -->
+<div id="tab-survey">
+<form id="survey">
+
+<section data-section="اطلاعات پروژه">
+<h2>۱. مشخصات پروژه و بازدید</h2>
+<div class="grid">
+ <div class="field"><label>نام یا عنوان پروژه</label><input data-key="projectName" placeholder="مثلاً نیروگاه خورشیدی ساختمان ..."></div>
+ <div class="field"><label>تاریخ بازدید</label><input data-key="visitDate" type="date"></div>
+ <div class="field"><label>نام شرکت / کارفرما</label><input data-key="company"></div>
+ <div class="field"><label>نام بازدیدکننده</label><input data-key="visitor"></div>
+ <div class="field"><label>نام مسئول حاضر در محل</label><input data-key="siteContact"></div>
+ <div class="field"><label>شماره تماس مسئول</label><input data-key="sitePhone" type="tel"></div>
+ <div class="field full"><label>نشانی کامل پروژه</label><textarea data-key="address"></textarea></div>
+ <div class="field"><label>نوع پروژه</label><select data-key="systemType"><option value="">انتخاب کنید</option><option>On-grid متصل به شبکه</option><option>Hybrid ترکیبی با باتری</option><option>Off-grid مستقل از شبکه</option><option>هنوز مشخص نیست</option></select></div>
+ <div class="field"><label>ظرفیت مدنظر پروژه (کیلووات)</label><input data-key="capacity" placeholder="مثلاً ۵"></div>
+ <div class="field"><label>وضعیت بازدید</label><select data-key="visitStatus"><option>بازدید اولیه</option><option>بازدید تکمیلی</option><option>آماده بررسی برای اجرا</option><option>دارای موارد حل‌نشده</option></select></div>
+ <div class="field"><label>افراد حاضر در بازدید</label><input data-key="attendees"></div>
+</div>
+<div class="field"><label>توضیحات اولیه و محدودیت‌های پروژه</label><textarea data-key="projectNotes" placeholder="محدودیت زمانی، ساعت مجاز کار، هماهنگی‌ها و..."></textarea></div>
+<div class="photo-box"><b>عکس‌های کلی محل پروژه</b><input type="file" accept="image/*" multiple data-photo="اطلاعات پروژه" onchange="addPhotos(this)"><div class="photos" data-gallery="اطلاعات پروژه"></div></div>
+</section>
+
+<section data-section="نیاز و مصرف">
+<h2>۲. صحبت با کارفرما و شناخت نیاز پروژه</h2>
+<div class="note">این سؤال‌ها را ساده از مسئول پروژه بپرس. اگر پاسخ را نمی‌داند، گزینه «نامشخص» را ثبت کن؛ حدس نزن.</div>
+<div class="grid">
+ <div class="field"><label>هدف اصلی اجرای نیروگاه چیست؟</label><select data-key="goal"><option value="">انتخاب کنید</option><option>کاهش هزینه برق</option><option>تأمین برق هنگام قطع شبکه</option><option>تأمین برق مستقل</option><option>فروش برق به شبکه</option><option>ترکیبی</option><option>نامشخص</option></select></div>
+ <div class="field"><label>آیا برق پشتیبان هنگام قطعی لازم است؟</label><select data-key="backupNeed"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>هنوز مشخص نیست</option></select></div>
+ <div class="field"><label>مدارک قبض برق موجود است؟</label><select data-key="bills"><option value="">انتخاب کنید</option><option>۱۲ ماه قبض موجود است</option><option>چند ماه قبض موجود است</option><option>موجود نیست</option><option>بعداً ارسال می‌شود</option></select></div>
+ <div class="field"><label>مصرف برق در چه زمانی بیشتر است؟</label><select data-key="usageTime"><option value="">انتخاب کنید</option><option>روز</option><option>شب</option><option>روز و شب تقریباً یکسان</option><option>فصلی متغیر</option><option>نامشخص</option></select></div>
+ <div class="field"><label>قطعی برق در محل چقدر اتفاق می‌افتد؟</label><select data-key="outage"><option value="">انتخاب کنید</option><option>زیاد</option><option>گاهی</option><option>به‌ندرت</option><option>اطلاعی ندارند</option></select></div>
+ <div class="field"><label>مدت برق پشتیبان موردنیاز (در صورت نیاز)</label><input data-key="backupHours" placeholder="مثلاً ۲ ساعت / نامشخص"></div>
+ <div class="field"><label>آیا افزایش مصرف در آینده پیش‌بینی شده؟</label><select data-key="futureLoad"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>نامشخص</option></select></div>
+ <div class="field"><label>زمان‌های فعالیت اصلی مجموعه</label><input data-key="workingHours" placeholder="مثلاً ۷ صبح تا ۳ بعدازظهر"></div>
+</div>
+<h3>وسایل و مصرف‌کننده‌های مهم</h3>
+<div class="note">وسایلی را ثبت کن که کارفرما می‌گوید باید روشن بمانند یا مصرف بالایی دارند. توان دقیق را فقط از پلاک دستگاه یا مدرک معتبر بردار.</div>
+<div class="field"><label>فهرست وسایل، تعداد، توان درج‌شده و زمان استفاده</label><textarea data-key="loads" placeholder="مثلاً: کولر ۲ دستگاه، توان روی پلاک نامشخص، روزانه حدود ۶ ساعت؛ یخچال ۱ دستگاه..."></textarea></div>
+<div class="field"><label>مصرف سالانه یا ماهانه درج‌شده در قبض (در صورت دسترسی)</label><input data-key="energyUse" placeholder="عدد و واحد را بنویس؛ مثلاً ۱۸۰۰ کیلووات‌ساعت در ماه"></div>
+<div class="field"><label>توضیحات و خواسته‌های کارفرما</label><textarea data-key="customerNeeds"></textarea></div>
+<div class="photo-box"><b>عکس قبض، مدارک مصرف یا پلاک وسایل (در صورت اجازه)</b><input type="file" accept="image/*" multiple data-photo="نیاز و مصرف" onchange="addPhotos(this)"><div class="photos" data-gallery="نیاز و مصرف"></div></div>
+</section>
+
+<section data-section="محل نصب">
+<h2>۳. بررسی محل نصب پنل‌ها</h2>
+<div class="grid">
+ <div class="field"><label>محل نصب پنل</label><select data-key="installPlace"><option value="">انتخاب کنید</option><option>پشت‌بام</option><option>زمین</option><option>پارکینگ / سایبان</option><option>ترکیبی</option><option>محل دیگر</option></select></div>
+ <div class="field"><label>نوع سطح یا سقف</label><select data-key="roofType"><option value="">انتخاب کنید</option><option>بتنی</option><option>تیرآهن و ورق</option><option>سقف شیروانی</option><option>سوله</option><option>ایزوگام / آسفالت</option><option>زمین خاکی</option><option>سایر / نامشخص</option></select></div>
+ <div class="field"><label>طول تقریبی فضای قابل بررسی (متر)</label><input data-key="roofLength" type="number" step="any"></div>
+ <div class="field"><label>عرض تقریبی فضای قابل بررسی (متر)</label><input data-key="roofWidth" type="number" step="any"></div>
+ <div class="field"><label>مساحت تقریبی کل (مترمربع)</label><input data-key="roofArea" type="number" step="any"></div>
+ <div class="field"><label>مساحت تقریبی بدون مانع (مترمربع)</label><input data-key="usableArea" type="number" step="any"></div>
+ <div class="field"><label>جهت سطح نصب</label><select data-key="orientation"><option value="">انتخاب کنید</option><option>جنوب</option><option>شمال</option><option>شرق</option><option>غرب</option><option>جنوب شرقی</option><option>جنوب غربی</option><option>شمال شرقی</option><option>شمال غربی</option><option>نامشخص</option></select></div>
+ <div class="field"><label>شیب سطح</label><input data-key="tilt" placeholder="درجه یا کم / متوسط / زیاد"></div>
+ <div class="field"><label>جنس و وضعیت سطح</label><input data-key="surfaceCondition" placeholder="مثلاً بتن، ترک‌دار، سالم..."></div>
+ <div class="field"><label>آیا سایه وجود دارد؟</label><select data-key="shade"><option value="">انتخاب کنید</option><option>خیر</option><option>بله، بخشی از روز</option><option>بله، بیشتر روز</option><option>نامشخص / بررسی نشده</option></select></div>
+ <div class="field"><label>منبع سایه</label><input data-key="shadeSource" placeholder="درخت، دیوار، کولر، ساختمان مجاور و..."></div>
+ <div class="field"><label>زمان تقریبی ایجاد سایه</label><input data-key="shadeTime" placeholder="صبح / ظهر / عصر / ساعات مختلف"></div>
+</div>
+<div class="field"><label>موانع روی سقف یا محل نصب</label><textarea data-key="obstacles" placeholder="کولر، هواکش، دودکش، دریچه، دیش، نورگیر، جان‌پناه و..."></textarea></div>
+<div class="field"><label>فضای قابل استفاده و قسمت‌هایی که نباید پنل نصب شود</label><textarea data-key="noInstallArea"></textarea></div>
+<div class="field"><label>وضعیت ظاهری سقف و نشانه‌های خرابی یا نشتی</label><textarea data-key="roofDefects"></textarea></div>
+<div class="note">ابعاد و سایه را تا حد امکان اندازه‌گیری و عکس‌برداری کن. بررسی چشمی تو تأیید تحمل وزن سقف یا ایمنی سازه نیست؛ این موضوع باید در صورت نیاز به تأیید متخصص سازه برسد.</div>
+<div class="photo-box"><b>عکس‌های محل نصب، کل سقف، سایه و موانع</b><input type="file" accept="image/*" multiple data-photo="محل نصب" onchange="addPhotos(this)"><div class="photos" data-gallery="محل نصب"></div></div>
+</section>
+
+<section data-section="سازه و نصب">
+<h2>۴. بررسی سازه و روش نصب</h2>
+<div class="grid">
+ <div class="field"><label>نوع سازه زیر سقف (اگر قابل مشاهده است)</label><select data-key="structureType"><option value="">انتخاب کنید</option><option>بتنی</option><option>فلزی</option><option>چوبی</option><option>نامشخص / قابل مشاهده نیست</option></select></div>
+ <div class="field"><label>وضعیت ظاهری سازه</label><select data-key="structureCondition"><option value="">انتخاب کنید</option><option>ظاهر مناسب</option><option>زنگ‌زدگی یا خوردگی</option><option>ترک یا شکستگی</option><option>فرسودگی یا آسیب</option><option>نیازمند بررسی متخصص</option></select></div>
+ <div class="field"><label>روش نصب احتمالی</label><select data-key="mountMethod"><option value="">انتخاب کنید</option><option>پایه روی بتن</option><option>اتصال به سازه فلزی</option><option>سازه وزنی / بتنی</option><option>نیازمند طراحی</option><option>نامشخص</option></select></div>
+ <div class="field"><label>آیا سوراخ‌کاری لازم به نظر می‌رسد؟</label><select data-key="drilling"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>بعد از طراحی مشخص می‌شود</option></select></div>
+ <div class="field"><label>نیاز احتمالی به بتن‌ریزی</label><select data-key="concrete"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>نیازمند بررسی</option></select></div>
+ <div class="field"><label>نیاز به آب‌بندی یا ترمیم عایق</label><select data-key="waterproof"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>نامشخص</option></select></div>
+ <div class="field"><label>آیا نظر مهندس سازه لازم است؟</label><select data-key="engineerCheck"><option value="">انتخاب کنید</option><option>بله، قبل از اجرا</option><option>فعلاً مشخص نیست</option><option>طبق نظر شرکت</option></select></div>
+ <div class="field"><label>توضیح محل اتصال پایه‌ها</label><input data-key="anchorLocation"></div>
+</div>
+<div class="field"><label>توضیحات سازه، نقاط مشکوک و پیشنهاد بازدید تخصصی</label><textarea data-key="structureNotes"></textarea></div>
+<div class="photo-box"><b>عکس سازه، زیر سقف، محل پایه‌ها و آسیب‌های احتمالی</b><input type="file" accept="image/*" multiple data-photo="سازه و نصب" onchange="addPhotos(this)"><div class="photos" data-gallery="سازه و نصب"></div></div>
+</section>
+
+<section data-section="دسترسی">
+<h2>۵. دسترسی، حمل تجهیزات و شرایط کار</h2>
+<div class="grid">
+ <div class="field"><label>راه دسترسی به محل نصب</label><select data-key="access"><option value="">انتخاب کنید</option><option>راه‌پله</option><option>آسانسور</option><option>نردبان</option><option>دسترسی مستقیم از بیرون</option><option>نیازمند بالابر یا جرثقیل</option><option>نامشخص</option></select></div>
+ <div class="field"><label>امکان ورود خودرو حمل بار</label><select data-key="vehicleAccess"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>محدودیت دارد</option></select></div>
+ <div class="field"><label>نیاز احتمالی به داربست</label><select data-key="scaffold"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>باید بررسی شود</option></select></div>
+ <div class="field"><label>نیاز احتمالی به بالابر یا جرثقیل</label><select data-key="lift"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>باید بررسی شود</option></select></div>
+ <div class="field"><label>محل مناسب برای تخلیه و نگهداری تجهیزات</label><input data-key="storage"></div>
+ <div class="field"><label>ساعت مجاز انجام کار</label><input data-key="workTime"></div>
+</div>
+<div class="field"><label>محدودیت‌های حمل پنل، مسیر عبور، ارتفاع، درها و راهروها</label><textarea data-key="accessNotes"></textarea></div>
+<div class="photo-box"><b>عکس مسیر حمل، ورودی، راه‌پله، محل تخلیه و دسترسی به بام</b><input type="file" accept="image/*" multiple data-photo="دسترسی" onchange="addPhotos(this)"><div class="photos" data-gallery="دسترسی"></div></div>
+</section>
+
+<section data-section="اینورتر و باتری">
+<h2>۶. محل نصب اینورتر، باتری و تجهیزات</h2>
+<div class="grid">
+ <div class="field"><label>محل پیشنهادی اینورتر</label><input data-key="inverterLocation" placeholder="مثلاً اتاق برق، دیوار نزدیک تابلو..."></div>
+ <div class="field"><label>محل پیشنهادی باتری (در صورت نیاز)</label><input data-key="batteryLocation"></div>
+ <div class="field"><label>فضای کافی برای نصب و سرویس وجود دارد؟</label><select data-key="equipmentSpace"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>نیازمند بررسی</option></select></div>
+ <div class="field"><label>تهویه محل</label><select data-key="ventilation"><option value="">انتخاب کنید</option><option>مناسب به نظر می‌رسد</option><option>ضعیف</option><option>نیاز به تهویه دارد</option><option>بررسی نشده</option></select></div>
+ <div class="field"><label>محافظت در برابر باران و رطوبت</label><select data-key="moisture"><option value="">انتخاب کنید</option><option>محل سرپوشیده</option><option>در معرض رطوبت</option><option>نیازمند محفظه مناسب</option><option>نامشخص</option></select></div>
+ <div class="field"><label>تابش مستقیم آفتاب به محل تجهیزات</label><select data-key="sun"><option value="">انتخاب کنید</option><option>ندارد</option><option>دارد</option><option>بخشی از روز</option><option>نامشخص</option></select></div>
+ <div class="field"><label>امنیت محل و امکان قفل‌کردن</label><select data-key="security"><option value="">انتخاب کنید</option><option>مناسب</option><option>نیاز به حفاظت بیشتر</option><option>نامشخص</option></select></div>
+ <div class="field"><label>فاصله تقریبی محل اینورتر تا تابلو برق (متر)</label><input data-key="inverterPanelDistance" type="number" step="any"></div>
+</div>
+<div class="field"><label>توضیحات محل نصب تجهیزات و مشکلات احتمالی</label><textarea data-key="equipmentNotes"></textarea></div>
+<div class="photo-box"><b>عکس محل پیشنهادی اینورتر، باتری و مسیرهای اطراف</b><input type="file" accept="image/*" multiple data-photo="اینورتر و باتری" onchange="addPhotos(this)"><div class="photos" data-gallery="اینورتر و باتری"></div></div>
+</section>
+
+<section data-section="مسیر کابل">
+<h2>۷. اندازه‌گیری مسیر کابل‌ها و لوله‌ها</h2>
+<div class="note">طول مسیر واقعی عبور کابل را اندازه بگیر، نه فاصله مستقیم روی نقشه. اگر اندازه دقیق نیست، آن را «تخمینی» علامت بزن. برای هر مسیر، محل شروع، پایان و موانع را بنویس.</div>
+<table id="routes">
+<thead><tr><th>مسیر</th><th>طول (متر)</th><th>نوع اندازه‌گیری</th><th>مسیر عبور / مانع</th><th>توضیح</th><th class="no-print">حذف</th></tr></thead>
+<tbody>
+<tr><td>پنل‌ها تا اینورتر (DC)</td><td><input data-col="length" type="number" step="any"></td><td><select data-col="accuracy"><option>اندازه‌گیری‌شده</option><option>تخمینی</option><option>نامشخص</option></select></td><td><input data-col="path"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td>اینورتر تا تابلو برق (AC)</td><td><input data-col="length" type="number" step="any"></td><td><select data-col="accuracy"><option>اندازه‌گیری‌شده</option><option>تخمینی</option><option>نامشخص</option></select></td><td><input data-col="path"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td>تابلو برق تا کنتور / نقطه اتصال</td><td><input data-col="length" type="number" step="any"></td><td><select data-col="accuracy"><option>اندازه‌گیری‌شده</option><option>تخمینی</option><option>نامشخص</option></select></td><td><input data-col="path"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td>مسیر سیم ارت</td><td><input data-col="length" type="number" step="any"></td><td><select data-col="accuracy"><option>اندازه‌گیری‌شده</option><option>تخمینی</option><option>نامشخص</option></select></td><td><input data-col="path"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+</tbody></table>
+<button type="button" class="secondary no-print" onclick="addRoute()">+ افزودن مسیر دیگر</button>
+<div class="field"><label>نیاز به لوله فلکسی، لوله، سینی کابل یا داکت</label><textarea data-key="conduitNeed" placeholder="نوع مسیر و محل احتمالی نصب را بنویس"></textarea></div>
+<div class="field"><label>نیاز به سوراخ‌کاری، عبور از دیوار یا سقف و آب‌بندی محل عبور</label><textarea data-key="penetrations"></textarea></div>
+<div class="photo-box"><b>عکس مسیر کابل‌ها، ابتدا و انتهای هر مسیر و محل عبور</b><input type="file" accept="image/*" multiple data-photo="مسیر کابل" onchange="addPhotos(this)"><div class="photos" data-gallery="مسیر کابل"></div></div>
+</section>
+
+<section data-section="برق و کنتور">
+<h2>۸. بررسی اولیه برق ساختمان، تابلو و کنتور</h2>
+<div class="note">این بخش فقط ثبت اطلاعات قابل مشاهده و هماهنگی با برق‌کار مسئول است. تابلو برق را باز نکن، به سیم‌ها دست نزن و اندازه‌گیری روی برق زنده انجام نده.</div>
+<div class="grid">
+ <div class="field"><label>نوع برق ساختمان</label><select data-key="phase"><option value="">انتخاب کنید</option><option>تک‌فاز</option><option>سه‌فاز</option><option>نامشخص</option></select></div>
+ <div class="field"><label>وضعیت دسترسی برای مشاهده تابلو</label><select data-key="panelAccess"><option value="">انتخاب کنید</option><option>با اجازه مسئول مشاهده شد</option><option>اجازه داده نشد</option><option>مسئول برق باید بررسی کند</option></select></div>
+ <div class="field"><label>محل تابلو اصلی</label><input data-key="mainPanelLocation"></div>
+ <div class="field"><label>محل کنتور</label><input data-key="meterLocation"></div>
+ <div class="field"><label>فضای خالی قابل مشاهده در تابلو</label><select data-key="panelSpace"><option value="">انتخاب کنید</option><option>به نظر کافی است</option><option>کم است</option><option>نامشخص / نیازمند بررسی برق‌کار</option></select></div>
+ <div class="field"><label>وضعیت ظاهری تابلو</label><select data-key="panelCondition"><option value="">انتخاب کنید</option><option>ظاهر مناسب</option><option>شلوغ یا فاقد فضای مشخص</option><option>آسیب‌دیده</option><option>نیازمند بررسی متخصص</option></select></div>
+ <div class="field"><label>اطلاعات قابل مشاهده کنتور</label><input data-key="meterInfo" placeholder="شماره/مدل یا مشخصات قابل مشاهده، بدون ثبت اطلاعات حساس غیرضروری"></div>
+ <div class="field"><label>مدارک یا مجوز اتصال به شبکه</label><select data-key="gridPermit"><option value="">انتخاب کنید</option><option>موجود است</option><option>در حال پیگیری</option><option>موجود نیست</option><option>نامشخص</option></select></div>
+</div>
+<div class="field"><label>توضیحات مسئول برق ساختمان درباره ظرفیت، انشعاب و شرایط اتصال</label><textarea data-key="electricianInfo"></textarea></div>
+<div class="field"><label>مواردی که باید برق‌کار یا شرکت بررسی کند</label><textarea data-key="electricalChecks" placeholder="ظرفیت اتصال، حفاظت‌ها، فضای تابلو، نوع انشعاب و..."></textarea></div>
+<div class="photo-box"><b>عکس ظاهری تابلو بسته، کنتور و محل نصب (با اجازه مسئول)</b><input type="file" accept="image/*" multiple data-photo="برق و کنتور" onchange="addPhotos(this)"><div class="photos" data-gallery="برق و کنتور"></div></div>
+</section>
+
+<section data-section="ارت">
+<h2>۹. بررسی سیستم ارت و اتصال زمین</h2>
+<div class="note">وجود چاه ارت به‌تنهایی کافی نیست. محل چاه، شینه ارت، مسیر اتصال و گزارش تست قبلی را ثبت کن. اندازه‌گیری مقاومت زمین و پیوستگی ارت باید با دستگاه مناسب و توسط فرد متخصص انجام شود.</div>
+<div class="grid">
+ <div class="field"><label>آیا سیستم ارت موجود است؟</label><select data-key="earthExists"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>نامشخص</option></select></div>
+ <div class="field"><label>محل چاه یا الکترود ارت</label><input data-key="earthPitLocation"></div>
+ <div class="field"><label>آیا شینه ارت در تابلو قابل مشاهده است؟</label><select data-key="earthBar"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>بررسی نشده</option></select></div>
+ <div class="field"><label>گزارش تست قبلی موجود است؟</label><select data-key="earthReport"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>درخواست می‌شود</option><option>نامشخص</option></select></div>
+ <div class="field"><label>تاریخ و نتیجه تست قبلی (اگر مدرک موجود است)</label><input data-key="earthTestResult"></div>
+ <div class="field"><label>نیاز به تست جدید</label><select data-key="earthNewTest"><option value="">انتخاب کنید</option><option>باید انجام شود</option><option>گزارش معتبر موجود است</option><option>نظر متخصص لازم است</option></select></div>
+</div>
+<div class="field"><label>مسیر سیم ارت تا محل تجهیزات و سازه پنل</label><textarea data-key="earthRoute"></textarea></div>
+<div class="field"><label>موارد نیازمند بررسی توسط برق‌کار متخصص</label><textarea data-key="earthNotes" placeholder="تست مقاومت زمین، تست پیوستگی، اتصال بدنه اینورتر و سازه پنل و..."></textarea></div>
+<div class="photo-box"><b>عکس محل چاه ارت، شینه ارت و مسیر قابل مشاهده</b><input type="file" accept="image/*" multiple data-photo="ارت" onchange="addPhotos(this)"><div class="photos" data-gallery="ارت"></div></div>
+</section>
+
+<section data-section="تجهیزات">
+<h2>۱۰. مشخصات تجهیزات و مدارک فنی موجود</h2>
+<div class="grid">
+ <div class="field"><label>پنل خورشیدی: برند و مدل</label><input data-key="panelModel"></div>
+ <div class="field"><label>توان هر پنل (وات)</label><input data-key="panelWatt" type="number" step="any"></div>
+ <div class="field"><label>تعداد پنل مدنظر</label><input data-key="panelCount" type="number"></div>
+ <div class="field"><label>ابعاد هر پنل (در صورت دسترسی)</label><input data-key="panelSize"></div>
+ <div class="field"><label>اینورتر: برند و مدل</label><input data-key="inverterModel"></div>
+ <div class="field"><label>توان اینورتر (کیلووات)</label><input data-key="inverterPower" type="number" step="any"></div>
+ <div class="field"><label>باتری موردنیاز است؟</label><select data-key="batteryRequired"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>هنوز مشخص نیست</option></select></div>
+ <div class="field"><label>نوع و ظرفیت باتری (در صورت مشخص بودن)</label><input data-key="batterySpec"></div>
+ <div class="field"><label>دیتاشیت تجهیزات موجود است؟</label><select data-key="datasheet"><option value="">انتخاب کنید</option><option>بله، کامل</option><option>بخشی موجود است</option><option>خیر</option><option>باید از شرکت دریافت شود</option></select></div>
+ <div class="field"><label>نقشه یا طرح اولیه موجود است؟</label><select data-key="drawing"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>باید تهیه شود</option></select></div>
+</div>
+<div class="field"><label>مشخصات درج‌شده روی پلاک تجهیزات یا توضیحات تکمیلی</label><textarea data-key="equipmentSpecs"></textarea></div>
+<div class="note">تعداد پنل، تعداد پنل در هر رشته، سطح ولتاژ، سطح مقطع کابل و انتخاب حفاظت‌ها باید پس از بررسی دیتاشیت و طراحی نهایی تعیین شود. در بازدید فقط اطلاعات واقعی تجهیزات را ثبت کن.</div>
+<div class="photo-box"><b>عکس برچسب مشخصات پنل، اینورتر، باتری و دیتاشیت‌ها</b><input type="file" accept="image/*" multiple data-photo="تجهیزات" onchange="addPhotos(this)"><div class="photos" data-gallery="تجهیزات"></div></div>
+</section>
+
+<section data-section="مصالح و خدمات">
+<h2>۱۱. فهرست اولیه مصالح، تجهیزات جانبی و خدمات</h2>
+<div class="note">مقدارها در این بخش برآورد اولیه بازدید هستند، نه دستور خرید قطعی. سایز کابل، نوع فیوز و حفاظت، اتصالات و سازه باید پس از طراحی و تطبیق با تجهیزات مشخص شود.</div>
+<table id="materials">
+<thead><tr><th>شرح کالا یا خدمت</th><th>مقدار</th><th>واحد</th><th>توضیح / محل مصرف</th><th class="no-print">حذف</th></tr></thead>
+<tbody>
+<tr><td><input data-col="item" value="پنل خورشیدی"></td><td><input data-col="qty"></td><td><input data-col="unit" value="عدد"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="سازه و ریل نصب"></td><td><input data-col="qty"></td><td><input data-col="unit" value="دستگاه / متر"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="کابل DC مثبت و منفی"></td><td><input data-col="qty"></td><td><input data-col="unit" value="متر"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="کابل AC"></td><td><input data-col="qty"></td><td><input data-col="unit" value="متر"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="لوله، فلکسی یا سینی کابل"></td><td><input data-col="qty"></td><td><input data-col="unit" value="متر"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="اتصالات و کانکتورهای سازگار"></td><td><input data-col="qty"></td><td><input data-col="unit" value="عدد / جفت"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="تجهیزات حفاظتی DC و AC"></td><td><input data-col="qty"></td><td><input data-col="unit" value="دستگاه"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="سیم و اتصالات ارت"></td><td><input data-col="qty"></td><td><input data-col="unit" value="متر / عدد"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="آب‌بندی و ترمیم عایق"></td><td><input data-col="qty"></td><td><input data-col="unit" value="مورد / متر"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="بالابر، داربست یا جرثقیل"></td><td><input data-col="qty"></td><td><input data-col="unit" value="روز / مورد"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+<tr><td><input data-col="item" value="نیروی نصب / بتن‌ریزی / سوراخ‌کاری"></td><td><input data-col="qty"></td><td><input data-col="unit" value="نفرروز / مورد"></td><td><input data-col="note"></td><td class="no-print"><button type="button" class="small danger" onclick="removeRow(this)">×</button></td></tr>
+</tbody></table>
+<button type="button" class="secondary no-print" onclick="addMaterial()">+ افزودن قلم کالا یا خدمت</button>
+<div class="field"><label>اقلام یا خدمات دیگری که لازم به نظر می‌رسد</label><textarea data-key="otherMaterials"></textarea></div>
+<div class="field"><label>مواردی که مقدار یا مشخصاتشان باید بعد از طراحی نهایی شود</label><textarea data-key="pendingMaterials"></textarea></div>
+</section>
+
+<section data-section="ایمنی">
+<h2>۱۲. ایمنی و محدودیت‌های اجرای کار</h2>
+<div class="checks">
+ <label><input type="checkbox" data-key="safeRoof"> دسترسی ایمن به محل نصب بررسی شد</label>
+ <label><input type="checkbox" data-key="fallRisk"> خطر سقوط یا لبه بدون حفاظ وجود دارد</label>
+ <label><input type="checkbox" data-key="publicAccess"> رفت‌وآمد افراد از محل کار عبور می‌کند</label>
+ <label><input type="checkbox" data-key="studentRisk"> نیاز به جداسازی محل کار از افراد غیرمسئول وجود دارد</label>
+ <label><input type="checkbox" data-key="weatherRisk"> شرایط آب‌وهوایی باید بررسی شود</label>
+ <label><input type="checkbox" data-key="electricalRisk"> خطرات برق یا تابلو نیازمند بررسی متخصص است</label>
+</div>
+<div class="field"><label>توضیحات خطرها و اقدامات لازم قبل از اجرا</label><textarea data-key="safetyNotes" placeholder="حفاظت لبه، مسیر امن حمل، محدودکردن دسترسی، هماهنگی با مسئول محل و..."></textarea></div>
+<div class="note">در بازدید به لبه بام ناایمن نزدیک نشو، از مسیر ناایمن بالا نرو، تابلو برق زنده را باز نکن و هیچ سیم یا تجهیز برقی را لمس نکن. موارد خطرناک را فقط ثبت و به مسئول فنی گزارش کن.</div>
+</section>
+
+<section data-section="مدارک">
+<h2>۱۳. مدارک، عکس‌ها و اطلاعات دریافتی</h2>
+<div class="checks">
+ <label><input type="checkbox" data-key="docBills"> قبض برق دریافت شد</label>
+ <label><input type="checkbox" data-key="docRoof"> نقشه یا ابعاد سقف دریافت شد</label>
+ <label><input type="checkbox" data-key="docPanel"> مشخصات تابلو / انشعاب دریافت شد</label>
+ <label><input type="checkbox" data-key="docEarth"> گزارش تست ارت دریافت شد</label>
+ <label><input type="checkbox" data-key="docEquipment"> دیتاشیت تجهیزات دریافت شد</label>
+ <label><input type="checkbox" data-key="docPermit"> مجوزها یا مدارک اتصال دریافت شد</label>
+</div>
+<div class="field"><label>مدارک یا اطلاعاتی که باید بعداً از کارفرما یا شرکت دریافت شود</label><textarea data-key="missingDocs"></textarea></div>
+<div class="photo-box"><b>عکس‌ها و مدارک تکمیلی پروژه</b><input type="file" accept="image/*" multiple data-photo="مدارک" onchange="addPhotos(this)"><div class="photos" data-gallery="مدارک"></div></div>
+</section>
+
+<section data-section="جمع‌بندی">
+<h2>۱۴. جمع‌بندی بازدید و تحویل به شرکت</h2>
+<div class="grid">
+ <div class="field"><label>وضعیت کلی پروژه از نظر بازدید</label><select data-key="finalStatus"><option value="">انتخاب کنید</option><option>اطلاعات اولیه کامل است؛ قابل بررسی برای طراحی</option><option>نیاز به بازدید تکمیلی دارد</option><option>نیاز به تأیید مهندس سازه دارد</option><option>نیاز به بررسی برق‌کار متخصص دارد</option><option>فعلاً مانع جدی برای ادامه وجود دارد</option></select></div>
+ <div class="field"><label>آیا بازدید تکمیلی لازم است؟</label><select data-key="followup"><option value="">انتخاب کنید</option><option>بله</option><option>خیر</option><option>پس از بررسی شرکت مشخص شود</option></select></div>
+ <div class="field"><label>مسئول پیگیری بعدی</label><input data-key="followupPerson"></div>
+ <div class="field"><label>تاریخ پیشنهادی پیگیری</label><input data-key="followupDate" type="date"></div>
+</div>
+<h3>چک‌لیست قبل از ترک محل</h3>
+<div class="checks">
+ <label><input type="checkbox" data-key="doneRoof"> محل نصب و موانع بررسی شد</label>
+ <label><input type="checkbox" data-key="doneShade"> سایه و جهت نصب ثبت شد</label>
+ <label><input type="checkbox" data-key="doneRoutes"> مسیرهای کابل اندازه‌گیری یا تخمین زده شد</label>
+ <label><input type="checkbox" data-key="doneInverter"> محل اینورتر و باتری بررسی شد</label>
+ <label><input type="checkbox" data-key="donePanel"> اطلاعات اولیه تابلو و کنتور ثبت شد</label>
+ <label><input type="checkbox" data-key="doneEarth"> وضعیت ارت پرسیده و ثبت شد</label>
+ <label><input type="checkbox" data-key="donePhotos"> عکس‌های ضروری گرفته شد</label>
+ <label><input type="checkbox" data-key="doneDocs"> مدارک موجود و ناقص مشخص شد</label>
+ <label><input type="checkbox" data-key="doneSafety"> محدودیت‌ها و خطرهای ایمنی ثبت شد</label>
+ <label><input type="checkbox" data-key="doneContact"> راه ارتباط برای پیگیری گرفته شد</label>
+</div>
+<div class="field"><label>موارد نامشخص یا تأییدنشده (حتماً مشخص کن)</label><textarea data-key="unknowns" placeholder="مثلاً مقاومت ارت هنوز تست نشده؛ تحمل سازه باید تأیید شود؛ سایز کابل پس از طراحی تعیین شود..."></textarea></div>
+<div class="field"><label>مهم‌ترین نواقص و کارهای لازم قبل از نصب</label><textarea data-key="preInstallTasks"></textarea></div>
+<div class="field"><label>گزارش نهایی بازدید برای شرکت</label><textarea data-key="finalReport" style="min-height:130px" placeholder="خلاصه وضعیت محل، شرایط نصب، مسیرها، نیازهای اجرایی، مدارک ناقص و موارد نیازمند تأیید را بنویس..."></textarea></div>
+<div class="field"><label>توضیحات نهایی بازدیدکننده</label><textarea data-key="finalNotes"></textarea></div>
+<div class="grid">
+ <div class="field"><label>نام و امضای بازدیدکننده</label><input data-key="visitorSign"></div>
+ <div class="field"><label>نام مسئول حاضر در محل (در صورت نیاز)</label><input data-key="contactSign"></div>
+</div>
+</section>
+</form>
+</div>
+
+<!-- ========================================================= -->
+<!-- بخش دوم: ماشین حساب خورشیدی (مطابق pvsystem.ir)          -->
+<!-- ========================================================= -->
+<div id="tab-calc" style="display:none">
+<section>
+ <h2>ماشین‌حساب جامع سیستم خورشیدی و باتری</h2>
+ <div class="note">تعداد و ساعت کارکرد وسایل برقی را وارد کنید تا توان اینورتر، تعداد پنل و ظرفیت باتری محاسبه شود.</div>
+
+ <table id="calcTable">
+  <thead>
+   <tr>
+    <th style="width:35%">نام وسیله برقی</th>
+    <th style="width:20%">توان (وات)</th>
+    <th style="width:15%">تعداد</th>
+    <th style="width:20%">ساعت در روز</th>
+    <th style="width:10%">حذف</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td><input type="text" class="c-name" placeholder="مثلاً روشنایی" oninput="calcSolar()"></td>
+    <td><input type="number" class="c-watt" min="0" step="any" placeholder="100" oninput="calcSolar()"></td>
+    <td><input type="number" class="c-qty" value="1" min="0" step="1" oninput="calcSolar()"></td>
+    <td><input type="number" class="c-hours" min="0" max="24" step="any" placeholder="5" oninput="calcSolar()"></td>
+    <td><button type="button" class="small danger" onclick="removeCalcRow(this)">×</button></td>
+   </tr>
+  </tbody>
+ </table>
+
+ <div style="display:flex;gap:8px;margin:10px 0 16px">
+  <button type="button" class="secondary" onclick="addCalcRow()">+ افزودن وسیله دلخواه</button>
+  <button type="button" class="danger" onclick="clearCalc()">پاک کردن مقادیر</button>
+ </div>
+
+ <h3>تنظیمات بانک باتری (ذخیره‌ساز انرژی)</h3>
+ <div class="grid-3">
+  <div class="field">
+   <label>نوع باتری</label>
+   <select id="cBatType" onchange="calcSolar()">
+    <option value="0.8">لیتیوم (LiFePO4 - عمق دشارژ ۸۰٪)</option>
+    <option value="0.5">ژل / اسیدی (Gel/AGM - عمق دشارژ ۵۰٪)</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>ولتاژ سیستم باتری</label>
+   <select id="cSysVolt" onchange="calcSolar()">
+    <option value="48">۴۸ ولت (سیستم‌های ۴ کیلووات به بالا)</option>
+    <option value="24">۲۴ ولت (سیستم‌های ۲ تا ۳ کیلووات)</option>
+    <option value="12">۱۲ ولت (سیستم‌های کوچک تا ۱ کیلووات)</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>میزان ذخیره و پشتیبانی</label>
+   <select id="cBackupDays" onchange="calcSolar()">
+    <option value="0.5">پشتیبانی قطعی برق / شب (۵۰٪ مصرف روز)</option>
+    <option value="1">یک شبانه‌روز کامل (۱۰۰٪ مصرف روز)</option>
+    <option value="1.5">۱.۵ شبانه‌روز (اطمینان هوای ابری)</option>
+    <option value="2">۲ شبانه‌روز کامل (آفگرید مستقل)</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="calc-results">
+  <div class="res-box">
+   <div class="t">مجموع توان هم‌زمان</div>
+   <div class="v" id="outTotalKw">0</div>
+   <div class="u">کیلووات (kW)</div>
+  </div>
+  <div class="res-box hi">
+   <div class="t">اینورتر پیشنهادی</div>
+   <div class="v" id="outInvKw">0</div>
+   <div class="u">کیلووات (با ضریب اطمینان)</div>
+  </div>
+  <div class="res-box">
+   <div class="t">مصرف انرژی روزانه</div>
+   <div class="v" id="outDailyKwh">0</div>
+   <div class="u">کیلووات‌ساعت (kWh/روز)</div>
+  </div>
+  <div class="res-box hi">
+   <div class="t">تعداد پنل تقریبی</div>
+   <div class="v" id="outPanels">0</div>
+   <div class="u">عدد پنل ۶۲۰ وات</div>
+  </div>
+  <div class="res-box">
+   <div class="t">ظرفیت باتری مورد نیاز</div>
+   <div class="v" id="outBatKwh">0</div>
+   <div class="u">کیلووات‌ساعت (kWh اسمی)</div>
+  </div>
+  <div class="res-box">
+   <div class="t">ظرفیت معادل به آمپرساعت</div>
+   <div class="v" id="outBatAh">0</div>
+   <div class="u">آمپرساعت (در ولتاژ <span id="outVoltLbl">48</span> ولت)</div>
+  </div>
+ </div>
+
+ <div class="note">
+  <b>مبنای محاسبه مهندسی:</b> توان اینورتر با ضریب اطمینان ۲۵٪، تعداد پنل با ۴.۵ ساعت تابش مؤثر و بازده ۸۰٪، و ظرفیت باتری با احتساب عمق دشارژ مجاز (۸۰٪ لیتیوم / ۵۰٪ ژل) و راندمان ۹۰٪ مبدل محاسبه شده است.
+ </div>
+</section>
+</div>
+
+<footer>سامانه <b>Solarpro(alirezaghn)sun</b> — طراحی و توسعه توسط <b>alirezaghn</b> | مقادیر ثبت‌شده تا زمان تأیید واحد فنی، برآورد اولیه محسوب می‌شوند.</footer>
+</main>
+
+<!-- ========================================================= -->
+<!-- قالب خروجی PDF (دقیقاً مطابق نمونه گزارش فنی ۷ بخشی)     -->
+<!-- ========================================================= -->
+<div id="pdf-report-template"></div>
+
+<script>
+const DB_NAME="SolarProjectSurveyDB";
+const STORE="projects";
+const PROJECT_ID="current-project";
+let photos={};
+let saveTimer=null;
+
+function showTab(name){
+ document.getElementById("tab-survey").style.display = name==="survey" ? "block" : "none";
+ document.getElementById("tab-calc").style.display = name==="calc" ? "block" : "none";
+ document.getElementById("tab-survey-btn").classList.toggle("active", name==="survey");
+ document.getElementById("tab-calc-btn").classList.toggle("active", name==="calc");
+}
+
+/* منطق ماشین حساب خورشیدی (pvsystem.ir) */
+function addCalcRow(name="",watt="",qty=1,hours=""){
+ const tr=document.querySelector("#calcTable tbody").insertRow();
+ tr.innerHTML=`
+  <td><input type="text" class="c-name" value="${name}" placeholder="نام وسیله" oninput="calcSolar()"></td>
+  <td><input type="number" class="c-watt" value="${watt}" min="0" step="any" oninput="calcSolar()"></td>
+  <td><input type="number" class="c-qty" value="${qty}" min="0" step="1" oninput="calcSolar()"></td>
+  <td><input type="number" class="c-hours" value="${hours}" min="0" max="24" step="any" oninput="calcSolar()"></td>
+  <td><button type="button" class="small danger" onclick="removeCalcRow(this)">×</button></td>
+ `;
+ calcSolar();
+}
+function removeCalcRow(btn){btn.closest("tr").remove();calcSolar();}
+function clearCalc(){
+ document.querySelector("#calcTable tbody").innerHTML="";
+ addCalcRow();
+}
+function calcSolar(){
+ let totalW=0, dailyWh=0;
+ document.querySelectorAll("#calcTable tbody tr").forEach(tr=>{
+  const w=parseFloat(tr.querySelector(".c-watt")?.value)||0;
+  const q=parseFloat(tr.querySelector(".c-qty")?.value)||0;
+  const h=parseFloat(tr.querySelector(".c-hours")?.value)||0;
+  totalW += w*q;
+  dailyWh += w*q*h;
+ });
+ const dod=parseFloat(document.getElementById("cBatType").value)||0.8;
+ const volt=parseFloat(document.getElementById("cSysVolt").value)||48;
+ const days=parseFloat(document.getElementById("cBackupDays").value)||0.5;
+
+ const totalKw = totalW/1000;
+ const invKw = totalKw * 1.25; // ضریب اطمینان 25%
+ const dailyKwh = dailyWh/1000;
+ const panels = dailyWh>0 ? Math.ceil(dailyWh / (4.5 * 0.80 * 620)) : 0; // 4.5 ساعت تابش، 80% بازده، پنل 620 وات
+ const batKwh = (dailyKwh * days) / (dod * 0.90); // راندمان 90% مبدل
+ const batAh = (batKwh * 1000) / volt;
+
+ document.getElementById("outTotalKw").textContent = totalKw ? totalKw.toFixed(2) : "0";
+ document.getElementById("outInvKw").textContent = invKw ? invKw.toFixed(2) : "0";
+ document.getElementById("outDailyKwh").textContent = dailyKwh ? dailyKwh.toFixed(2) : "0";
+ document.getElementById("outPanels").textContent = panels;
+ document.getElementById("outBatKwh").textContent = batKwh ? batKwh.toFixed(2) : "0";
+ document.getElementById("outBatAh").textContent = batAh ? Math.ceil(batAh) : "0";
+ document.getElementById("outVoltLbl").textContent = volt;
+ scheduleSave();
+}
+
+/* ساخت خودکار گزارش فنی ۷ بخشی مطابق نمونه برای خروجی PDF */
+function val(key){
+ const el=document.querySelector('[data-key="'+key+'"]');
+ if(!el) return "-";
+ if(el.type==="checkbox") return el.checked ? "بله" : "خیر";
+ return el.value && el.value.trim() ? el.value.trim() : "-";
+}
+function generatePdfReport(){
+ const f = {};
+ document.querySelectorAll("[data-key]").forEach(el=> f[el.dataset.key] = el.type==="checkbox" ? el.checked : el.value);
+
+ // داده‌های ماشین حساب
+ const cTotalKw = document.getElementById("outTotalKw").textContent;
+ const cInvKw = document.getElementById("outInvKw").textContent;
+ const cDailyKwh = document.getElementById("outDailyKwh").textContent;
+ const cPanels = document.getElementById("outPanels").textContent;
+ const cBatKwh = document.getElementById("outBatKwh").textContent;
+ const cBatAh = document.getElementById("outBatAh").textContent;
+ const cVolt = document.getElementById("cSysVolt").value;
+ const cBatLabel = document.getElementById("cBatType").selectedOptions[0].text;
+
+ const panelWatt = parseFloat(f.panelWatt) || 620;
+ const panelCount = parseFloat(f.panelCount) || parseFloat(cPanels) || 0;
+ const totalKwp = ((panelWatt * panelCount)/1000).toFixed(2);
+ const invPower = f.inverterPower || cInvKw;
+
+ // ساخت ردیف‌های جدول بار از ماشین حساب
+ let loadRowsHtml = "";
+ let rowIdx = 1;
+ document.querySelectorAll("#calcTable tbody tr").forEach(tr=>{
+  const n = tr.querySelector(".c-name")?.value;
+  const w = parseFloat(tr.querySelector(".c-watt")?.value)||0;
+  const q = parseFloat(tr.querySelector(".c-qty")?.value)||0;
+  const h = parseFloat(tr.querySelector(".c-hours")?.value)||0;
+  if(n || w>0){
+   loadRowsHtml += `<tr><td>${rowIdx++}</td><td>${n||"مصرف‌کننده"}</td><td>${q}</td><td>${(w/1000).toFixed(2)}</td><td>${((w*q)/1000).toFixed(2)}</td><td>${h} ساعت/روز</td></tr>`;
+  }
+ });
+ if(!loadRowsHtml){
+  loadRowsHtml = `<tr><td colspan="6">${val("loads")}</td></tr>`;
+ }
+
+ // ساخت ردیف‌های مسیر کابل
+ let cableRowsHtml = "";
+ let cIdx = 1;
+ document.querySelectorAll("#routes tbody tr").forEach(tr=>{
+  const label = tr.cells[0]?.querySelector("input")?.value || tr.cells[0]?.innerText || "";
+  const len = tr.querySelector('[data-col="length"]')?.value || "-";
+  const acc = tr.querySelector('[data-col="accuracy"]')?.value || "-";
+  const path = tr.querySelector('[data-col="path"]')?.value || "-";
+  const note = tr.querySelector('[data-col="note"]')?.value || "-";
+  cableRowsHtml += `<tr><td>${cIdx++}</td><td>${label}</td><td>${len}</td><td>${acc}</td><td>${path}</td><td>${note}</td></tr>`;
+ });
+
+ // جمع‌آوری عکس‌ها برای پیوست گزارش
+ let allPhotosHtml = "";
+ Object.entries(photos).forEach(([grp, arr])=>{
+  (arr||[]).forEach(p=>{
+   allPhotosHtml += `<div class="rpt-photo-item"><img src="${p.data}"><div><b>${grp}</b>: ${p.name}</div></div>`;
+  });
+ });
+
+ const rpt = document.getElementById("pdf-report-template");
+ rpt.innerHTML = `
+  <div class="rpt-header">
+   <div class="rpt-header-main">
+    <h1>گزارش فنی بازدید و طراحی اولیه نیروگاه خورشیدی</h1>
+    <p>پروژه: <b>${val("projectName")}</b> &nbsp;|&nbsp; کارفرما: <b>${val("company")}</b> &nbsp;|&nbsp; تاریخ: <b>${val("visitDate")}</b></p>
+   </div>
+   <div class="rpt-badge">گزارش مهندسی PDF</div>
+  </div>
+
+  <div class="rpt-kpi-grid">
+   <div class="rpt-kpi">
+    <div class="k-lbl">ظرفیت آرایه خورشیدی</div>
+    <div class="k-val">${totalKwp} kWp</div>
+    <div class="k-sub">${panelCount} پنل (${panelWatt}W)</div>
+   </div>
+   <div class="rpt-kpi amber">
+    <div class="k-lbl">اینورتر پیشنهادی</div>
+    <div class="k-val">${invPower} kW</div>
+    <div class="k-sub">هم‌زمان: ${cTotalKw} kW</div>
+   </div>
+   <div class="rpt-kpi">
+    <div class="k-lbl">مصرف انرژی روزانه</div>
+    <div class="k-val">${cDailyKwh} kWh</div>
+    <div class="k-sub">برآورد ماشین‌حساب</div>
+   </div>
+   <div class="rpt-kpi amber">
+    <div class="k-lbl">ظرفیت بانک باتری</div>
+    <div class="k-val">${cBatKwh} kWh</div>
+    <div class="k-sub">${cBatAh} Ah @ ${cVolt}V</div>
+   </div>
+  </div>
+
+  <table class="rpt-kv">
+   <tr><td><b>نام بازدیدکننده:</b> ${val("visitor")}</td><td><b>مسئول حاضر در محل:</b> ${val("siteContact")} (${val("sitePhone")})</td></tr>
+   <tr><td><b>نوع سیستم:</b> ${val("systemType")}</td><td><b>ظرفیت مدنظر / محاسباتی:</b> ${f.capacity ? f.capacity+" kW" : totalKwp+" kWp"}</td></tr>
+   <tr><td colspan="2"><b>نشانی پروژه:</b> ${val("address")}</td></tr>
+  </table>
+
+  <!-- بخش اول -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش اول: بررسی جانمایی و آرایش فیزیکی پنل‌های خورشیدی</div>
+   <div class="rpt-sub-title">۱-۱. مشخصات پنل خورشیدی</div>
+   <table class="rpt-kv">
+    <tr><td><b>سازنده و مدل پنل:</b> ${val("panelModel")}</td><td><b>توان نامی پنل (Wp):</b> ${panelWatt}</td></tr>
+    <tr><td><b>تعداد پنل موردنیاز:</b> ${panelCount} عدد</td><td><b>ابعاد پنل:</b> ${val("panelSize")}</td></tr>
+   </table>
+
+   <div class="rpt-sub-title">۱-۲ و ۱-۳. بررسی ابعاد استراکچر و فضای قابل استفاده</div>
+   <table class="rpt-table">
+    <thead><tr><th>شرح</th><th>مقدار</th><th>شرح</th><th>مقدار</th></tr></thead>
+    <tbody>
+     <tr><td>محل نصب پنل</td><td>${val("installPlace")}</td><td>نوع سطح یا سقف</td><td>${val("roofType")}</td></tr>
+     <tr><td>طول فضای قابل بررسی (متر)</td><td>${val("roofLength")}</td><td>عرض فضای قابل بررسی (متر)</td><td>${val("roofWidth")}</td></tr>
+     <tr><td>مساحت کل فضای نصب (m²)</td><td>${val("roofArea")}</td><td>مساحت قابل نصب بدون مانع (m²)</td><td>${val("usableArea")}</td></tr>
+     <tr><td>روش نصب احتمالی</td><td>${val("mountMethod")}</td><td>نوع سازه زیر سقف</td><td>${val("structureType")}</td></tr>
+    </tbody>
+   </table>
+
+   <div class="rpt-sub-title">۱-۴. بررسی سایه‌اندازی و موانع</div>
+   <table class="rpt-kv">
+    <tr><td><b>وضعیت سایه:</b> ${val("shade")}</td><td><b>منبع و زمان سایه:</b> ${val("shadeSource")} (${val("shadeTime")})</td></tr>
+    <tr><td colspan="2"><b>موانع روی سقف و محدودیت‌ها:</b> ${val("obstacles")} | ${val("noInstallArea")}</td></tr>
+   </table>
+
+   <div class="rpt-sub-title">۱-۵. تعیین تعداد نهایی پنل‌ها</div>
+   <table class="rpt-table">
+    <thead><tr><th>تعداد کل پنل قابل نصب</th><th>توان نامی هر پنل (Wp)</th><th>ظرفیت کل آرایه DC (kWp)</th></tr></thead>
+    <tbody><tr><td>${panelCount}</td><td>${panelWatt}</td><td><b>${totalKwp}</b></td></tr></tbody>
+   </table>
+   <div class="rpt-formula">ظرفیت کل DC (kWp) = تعداد پنل × توان نامی هر پنل ÷ 1000</div>
+  </div>
+
+  <!-- بخش دوم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش دوم: تعیین زاویه نصب (Tilt) و جهت استقرار (Azimuth)</div>
+   <table class="rpt-kv">
+    <tr><td><b>جهت جغرافیایی استقرار پنل:</b> ${val("orientation")}</td><td><b>زاویه شیب (Tilt):</b> ${val("tilt")}</td></tr>
+    <tr><td><b>هدف اصلی اجرای نیروگاه:</b> ${val("goal")}</td><td><b>زمان اوج مصرف کارفرما:</b> ${val("usageTime")} (${val("workingHours")})</td></tr>
+   </table>
+   <div class="rpt-sub-title">۲-۴. توجیه فنی و شرایط محل نصب</div>
+   <div class="rpt-box">${val("projectNotes") !== "-" ? val("projectNotes") : "جهت‌گیری و زاویه نصب بر اساس موقعیت جغرافیایی، الگوی مصرف کارفرما و موانع موجود در محل بازدید تعیین گردید."}</div>
+  </div>
+
+  <!-- بخش سوم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش سوم: انتخاب و محاسبه ظرفیت اینورتر</div>
+   <div class="rpt-sub-title">۳-۱. مشخصات اولیه اینورتر</div>
+   <table class="rpt-kv">
+    <tr><td><b>نوع سیستم:</b> ${val("systemType")}</td><td><b>برند و مدل پیشنهادی:</b> ${val("inverterModel")}</td></tr>
+    <tr><td><b>توان نامی AC (kW):</b> ${invPower}</td><td><b>نوع برق / تعداد فاز:</b> ${val("phase")}</td></tr>
+   </table>
+
+   <div class="rpt-sub-title">۳-۲. جدول بار مصرفی و محاسبات توان</div>
+   <table class="rpt-table">
+    <thead><tr><th>ردیف</th><th>نام مصرف‌کننده</th><th>تعداد</th><th>توان نامی (kW)</th><th>توان کل (kW)</th><th>مدت کارکرد</th></tr></thead>
+    <tbody>${loadRowsHtml}</tbody>
+   </table>
+   <table class="rpt-kv">
+    <tr><td><b>مجموع توان بارهای هم‌زمان (kW):</b> ${cTotalKw}</td><td><b>توان اینورتر پیشنهادی (با ۲۵٪ ضریب اطمینان):</b> ${cInvKw} kW</td></tr>
+    <tr><td><b>مصرف انرژی روزانه (kWh):</b> ${cDailyKwh}</td><td><b>ظرفیت کل آرایه DC (kWp):</b> ${totalKwp}</td></tr>
+   </table>
+  </div>
+
+  <!-- بخش چهارم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش چهارم: محاسبه ظرفیت باتری و سناریوهای ذخیره‌سازی انرژی</div>
+   <div class="rpt-formula">E = P × t &nbsp;&nbsp;|&nbsp;&nbsp; C(Ah) = E(Wh) / (V × DoD × η)</div>
+   <table class="rpt-kv">
+    <tr><td><b>نیاز به برق پشتیبان:</b> ${val("backupNeed")}</td><td><b>مدت زمان پشتیبانی موردنیاز:</b> ${val("backupHours")}</td></tr>
+    <tr><td><b>نوع باتری مبنای محاسبه:</b> ${cBatLabel}</td><td><b>ولتاژ نامی بانک باتری:</b> ${cVolt} ولت</td></tr>
+    <tr><td><b>ظرفیت اسمی باتری موردنیاز:</b> ${cBatKwh} kWh</td><td><b>ظرفیت معادل به آمپرساعت:</b> ${cBatAh} Ah</td></tr>
+    <tr><td colspan="2"><b>مشخصات باتری ثبت‌شده / محل نصب:</b> ${val("batterySpec")} — محل نصب: ${val("batteryLocation")}</td></tr>
+   </table>
+  </div>
+
+  <!-- بخش پنجم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش پنجم: بررسی سیستم ارت و هم‌بندی حفاظتی</div>
+   <table class="rpt-kv">
+    <tr><td><b>وضعیت سیستم ارت:</b> ${val("earthExists")}</td><td><b>محل چاه یا الکترود ارت:</b> ${val("earthPitLocation")}</td></tr>
+    <tr><td><b>شینه ارت در تابلو:</b> ${val("earthBar")}</td><td><b>گزارش تست قبلی / نیاز به تست:</b> ${val("earthReport")} (${val("earthNewTest")})</td></tr>
+    <tr><td colspan="2"><b>مسیر سیم ارت و ملاحظات حفاظتی:</b> ${val("earthRoute")} | ${val("earthNotes")}</td></tr>
+   </table>
+  </div>
+
+  <!-- بخش ششم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش ششم: محاسبه افت ولتاژ و تعیین سطح مقطع کابل‌ها</div>
+   <div class="rpt-formula">S = (2 × L × I × ρ) / ΔV</div>
+   <table class="rpt-table">
+    <thead><tr><th>ردیف</th><th>مسیر کابل</th><th>طول (m)</th><th>نوع اندازه‌گیری</th><th>مسیر عبور / مانع</th><th>توضیحات</th></tr></thead>
+    <tbody>${cableRowsHtml}</tbody>
+   </table>
+   <table class="rpt-kv">
+    <tr><td><b>نیاز به لوله، فلکسی یا سینی کابل:</b> ${val("conduitNeed")}</td><td><b>سوراخ‌کاری و آب‌بندی:</b> ${val("penetrations")}</td></tr>
+   </table>
+  </div>
+
+  <!-- بخش هفتم -->
+  <div class="rpt-sec">
+   <div class="rpt-sec-title">بخش هفتم: جمع‌بندی نهایی و تأیید فنی</div>
+   <div class="rpt-sub-title">۷-۱. خلاصه مشخصات طراحی</div>
+   <table class="rpt-table">
+    <thead><tr><th style="width:45%">پارامتر</th><th>مقدار نهایی</th></tr></thead>
+    <tbody>
+     <tr><td>ظرفیت کل پنل‌ها (kWp)</td><td>${totalKwp}</td></tr>
+     <tr><td>تعداد پنل‌ها</td><td>${panelCount} عدد (${panelWatt} وات)</td></tr>
+     <tr><td>زاویه Tilt / جهت Azimuth</td><td>${val("tilt")} / ${val("orientation")}</td></tr>
+     <tr><td>برند و مدل اینورتر</td><td>${val("inverterModel")}</td></tr>
+     <tr><td>توان نامی اینورتر (kW)</td><td>${invPower}</td></tr>
+     <tr><td>ظرفیت بانک باتری (kWh)</td><td>${cBatKwh} kWh (${cBatAh} Ah)</td></tr>
+     <tr><td>وضعیت سیستم ارت</td><td>${val("earthExists")}</td></tr>
+    </tbody>
+   </table>
+
+   <div class="rpt-sub-title">۷-۲. موارد نیازمند اصلاح، ایمنی و تحلیل فنی</div>
+   <div class="rpt-box"><b>گزارش نهایی بازدید:</b> ${val("finalReport")}
+<b>موارد نامشخص و نیازمند تأیید:</b> ${val("unknowns")}
+<b>کارهای لازم قبل از نصب و ایمنی:</b> ${val("preInstallTasks")} | ${val("safetyNotes")}</div>
+
+   <div class="rpt-sub-title">۷-۳. نتیجه نهایی بررسی فنی</div>
+   <div class="rpt-verdict">وضعیت کلی پروژه: ${val("finalStatus")} &nbsp;|&nbsp; نیاز به بازدید تکمیلی: ${val("followup")}</div>
+
+   <div class="rpt-sub-title">۷-۴. تأییدکنندگان</div>
+   <table class="rpt-signs">
+    <thead>
+     <tr>
+      <th>تهیه‌کننده گزارش / بازدیدکننده</th>
+      <th>کارشناس بررسی فنی</th>
+      <th>مسئول فنی تأییدکننده / کارفرما</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td><b>${val("visitorSign") !== "-" ? val("visitorSign") : val("visitor")}</b><br><br><span style="color:#6b7d74;font-size:8pt">محل امضا و مهر</span></td>
+      <td><b>کارشناس فنی</b><br><br><span style="color:#6b7d74;font-size:8pt">محل امضا و مهر</span></td>
+      <td><b>${val("contactSign") !== "-" ? val("contactSign") : val("siteContact")}</b><br><br><span style="color:#6b7d74;font-size:8pt">محل امضا و مهر</span></td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+  ${allPhotosHtml ? `<div class="rpt-sec"><div class="rpt-sec-title">پیوست مستندات تصویری بازدید</div><div class="rpt-photos">${allPhotosHtml}</div></div>` : ""}
+  <div class="rpt-footer-note">تهیه‌شده در سامانه مهندسی <b>Solarpro(alirezaghn)sun</b> (توسعه‌دهنده: alirezaghn) — بر اساس اطلاعات برداشت‌شده در بازدید میدانی و محاسبات سیستم خورشیدی.</div>
+ `;
+
+ window.print();
+}
+
+/* ========================================================= */
+/* توابع ذخیره‌سازی و بازیابی فرم اولیه (IndexedDB)           */
+/* ========================================================= */
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore(STORE);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+function collectRows(id){
+ return [...document.querySelectorAll("#"+id+" tbody tr")].map(tr=>{
+  const obj={};
+  tr.querySelectorAll("[data-col]").forEach(el=>obj[el.dataset.col]=el.value);
+  obj.label=tr.cells[0]?.querySelector("input")?.value || tr.cells[0]?.innerText || "";
+  return obj;
+ });
+}
+function collectCalcRows(){
+ return [...document.querySelectorAll("#calcTable tbody tr")].map(tr=>({
+  name:tr.querySelector(".c-name")?.value||"",
+  watt:tr.querySelector(".c-watt")?.value||"",
+  qty:tr.querySelector(".c-qty")?.value||"",
+  hours:tr.querySelector(".c-hours")?.value||""
+ }));
+}
+function collectData(){
+ const fields={};
+ document.querySelectorAll("[data-key]").forEach(el=>{
+  fields[el.dataset.key]=el.type==="checkbox"?el.checked:el.value;
+ });
+ return {
+  fields,
+  photos,
+  routes:collectRows("routes"),
+  materials:collectRows("materials"),
+  calcRows:collectCalcRows(),
+  calcSettings:{
+   batType:document.getElementById("cBatType").value,
+   sysVolt:document.getElementById("cSysVolt").value,
+   backupDays:document.getElementById("cBackupDays").value
+  },
+  updated:new Date().toISOString()
+ };
+}
+function setStatus(t){document.getElementById("saveStatus").textContent=t}
+async function saveProject(show=true){
+ try{
+  const db=await openDB(), data=collectData();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,"readwrite");
+   tx.objectStore(STORE).put(data,PROJECT_ID);
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+  });
+  db.close();setStatus("ذخیره شد");
+  if(show) alert("اطلاعات پروژه روی همین دستگاه ذخیره شد.");
+ }catch(e){setStatus("ذخیره انجام نشد");}
+}
+async function loadProject(){
+ try{
+  const db=await openDB();
+  const data=await new Promise((resolve,reject)=>{
+   const req=db.transaction(STORE).objectStore(STORE).get(PROJECT_ID);
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  db.close();
+  if(!data)return;
+  Object.entries(data.fields||{}).forEach(([key,value])=>{
+   const el=document.querySelector('[data-key="'+CSS.escape(key)+'"]');
+   if(el){if(el.type==="checkbox")el.checked=!!value;else el.value=value??""}
+  });
+  photos=data.photos||{};
+  restoreRows("routes",data.routes||[]);
+  restoreRows("materials",data.materials||[]);
+  if(data.calcSettings){
+   document.getElementById("cBatType").value=data.calcSettings.batType||"0.8";
+   document.getElementById("cSysVolt").value=data.calcSettings.sysVolt||"48";
+   document.getElementById("cBackupDays").value=data.calcSettings.backupDays||"0.5";
+  }
+  if(data.calcRows && data.calcRows.length){
+   document.querySelector("#calcTable tbody").innerHTML="";
+   data.calcRows.forEach(r=>addCalcRow(r.name,r.watt,r.qty,r.hours));
+  }
+  calcSolar();
+  renderAllPhotos();setStatus("اطلاعات قبلی بارگذاری شد");
+ }catch(e){setStatus("بارگذاری اطلاعات قبلی ممکن نشد")}
+}
+function restoreRows(id,rows){
+ const body=document.querySelector("#"+id+" tbody");
+ if(!body || rows.length===0)return;
+ body.innerHTML="";
+ rows.forEach(r=>{
+  const tr=body.insertRow();
+  if(id==="routes"){
+   const label=tr.insertCell();label.textContent=r.label||"مسیر دیگر";
+   addCellInput(tr,"length",r.length,"number");
+   const c=tr.insertCell(),s=document.createElement("select");
+   ["اندازه‌گیری‌شده","تخمینی","نامشخص"].forEach(x=>{let o=document.createElement("option");o.textContent=x;s.appendChild(o)});
+   s.value=r.accuracy||"تخمینی";s.dataset.col="accuracy";c.appendChild(s);
+   addCellInput(tr,"path",r.path);addCellInput(tr,"note",r.note);
+  }else{
+   addCellInput(tr,"item",r.item);
+   addCellInput(tr,"qty",r.qty);
+   addCellInput(tr,"unit",r.unit);
+   addCellInput(tr,"note",r.note);
+  }
+  const c=tr.insertCell();c.className="no-print";
+  const b=document.createElement("button");b.type="button";b.className="small danger";b.textContent="×";b.onclick=()=>removeRow(b);c.appendChild(b);
+ });
+}
+function addCellInput(tr,col,value,type="text"){
+ const td=tr.insertCell(),el=document.createElement("input");
+ el.dataset.col=col;el.value=value||"";el.type=type;td.appendChild(el);
+}
+function addRoute(){
+ const tr=document.querySelector("#routes tbody").insertRow();
+ const td=tr.insertCell(),inp=document.createElement("input");inp.value="مسیر دیگر";td.appendChild(inp);
+ addCellInput(tr,"length","","number");
+ const c=tr.insertCell(),s=document.createElement("select");
+ ["اندازه‌گیری‌شده","تخمینی","نامشخص"].forEach(x=>{const o=document.createElement("option");o.textContent=x;s.appendChild(o)});
+ s.dataset.col="accuracy";c.appendChild(s);
+ addCellInput(tr,"path");addCellInput(tr,"note");
+ const d=tr.insertCell();d.className="no-print";d.innerHTML='<button type="button" class="small danger" onclick="removeRow(this)">×</button>';
+}
+function addMaterial(){
+ const tr=document.querySelector("#materials tbody").insertRow();
+ ["item","qty","unit","note"].forEach(k=>addCellInput(tr,k));
+ const d=tr.insertCell();d.className="no-print";d.innerHTML='<button type="button" class="small danger" onclick="removeRow(this)">×</button>';
+}
+function removeRow(btn){btn.closest("tr").remove();scheduleSave()}
+function addPhotos(input){
+ const group=input.dataset.photo;
+ if(!photos[group])photos[group]=[];
+ [...input.files].forEach(file=>{
+  if(!file.type.startsWith("image/"))return;
+  const reader=new FileReader();
+  reader.onload=()=>{photos[group].push({name:file.name,data:reader.result});renderPhotos(group);scheduleSave()};
+  reader.readAsDataURL(file);
+ });
+ input.value="";
+}
+function renderPhotos(group){
+ const gallery=document.querySelector('[data-gallery="'+CSS.escape(group)+'"]');
+ if(!gallery)return;
+ gallery.innerHTML="";
+ (photos[group]||[]).forEach((p,i)=>{
+  const div=document.createElement("div");div.className="photo";
+  const img=document.createElement("img");img.src=p.data;img.alt=p.name;
+  const name=document.createElement("div");name.textContent=p.name;
+  const del=document.createElement("button");del.type="button";del.className="small danger no-print";del.textContent="حذف عکس";
+  del.onclick=()=>{photos[group].splice(i,1);renderPhotos(group);scheduleSave()};
+  div.append(img,name,del);gallery.appendChild(div);
+ });
+}
+function renderAllPhotos(){Object.keys(photos).forEach(renderPhotos)}
+function scheduleSave(){
+ clearTimeout(saveTimer);setStatus("در حال ذخیره...");
+ saveTimer=setTimeout(()=>saveProject(false),900);
+}
+async function exportBackup(){
+ try{
+  const data=collectData();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="solar-project-survey-backup.json";a.click();
+  URL.revokeObjectURL(url);
+ }catch(e){alert("ساخت فایل پشتیبان ممکن نشد.")}
+}
+function importBackup(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data.fields)throw new Error("invalid");
+   const db=await openDB();
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,"readwrite");
+    tx.objectStore(STORE).put(data,PROJECT_ID);
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+   });
+   db.close();
+   location.reload();
+  }catch(e){alert("فایل انتخاب‌شده معتبر نیست.")}
+ };
+ reader.readAsText(file);event.target.value="";
+}
+async function newProject(){
+ if(!confirm("فرم فعلی پاک و پروژه جدید شروع شود؟"))return;
+ const db=await openDB();
+ await new Promise(r=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(PROJECT_ID);tx.oncomplete=r;});
+ db.close();
+ location.reload();
+}
+document.getElementById("survey").addEventListener("input",scheduleSave);
+document.getElementById("survey").addEventListener("change",scheduleSave);
+
+/* ========================================================= */
+/* تنظیمات PWA (نصب روی گوشی، کارکرد آفلاین و کنترل دسترسی)  */
+/* ========================================================= */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+ e.preventDefault();
+ deferredPrompt = e;
+ const btn = document.getElementById('installAppBtn');
+ if (btn) btn.style.display = 'inline-block';
+});
+
+async function installPWA() {
+ if (!deferredPrompt) {
+  alert('برای نصب روی گوشی، از منوی مرورگر گزینه Add to Home Screen یا Install App را انتخاب کنید.');
+  return;
+ }
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt = null;
+ document.getElementById('installAppBtn').style.display = 'none';
+}
+
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+ });
+}
+
+// بررسی وضعیت فعال بودن لینک از فایل status.json (برای کنترل دسترسی توسط سازنده)
+async function checkAccessStatus() {
+ try {
+  const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) return;
+  const st = await res.json();
+  if (st && st.active === false) {
+   localStorage.setItem('pvsyst_alirezaghn_locked', st.message || 'دسترسی غیرفعال شده است.');
+   lockApp(st.message || 'دسترسی به این سامانه غیرفعال شده است.');
+  } else if (st && st.active === true) {
+   localStorage.removeItem('pvsyst_alirezaghn_locked');
+  }
+ } catch (e) {
+  // در حالت آفلاین، اگر قبلاً قفل نشده باشد، برنامه عادی کار می‌کند
+  const savedLock = localStorage.getItem('pvsyst_alirezaghn_locked');
+  if (savedLock) lockApp(savedLock);
+ }
+}
+
+function lockApp(msg) {
+ document.body.innerHTML = `
+  <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f3f6f4;padding:20px;font-family:Tahoma,sans-serif;text-align:center">
+   <div style="background:white;border:1px solid #d8e2dc;border-top:5px solid #9b3939;border-radius:12px;padding:28px 20px;max-width:420px;box-shadow:0 4px 16px #00000012">
+    <h2 style="color:#9b3939;margin:0 0 10px;font-size:18px">Solarpro(alirezaghn)sun</h2>
+    <p style="color:#333;font-size:14px;line-height:1.8;margin:0">${msg}</p>
+   </div>
+  </div>
+ `;
+}
+
+checkAccessStatus();
+loadProject();
+</script>
+</body>
+</html>
