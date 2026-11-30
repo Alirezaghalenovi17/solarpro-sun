@@ -104,20 +104,14 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .shadow-app{background:#0f261d;color:#f3f7f5;border-radius:14px;padding:14px;border:1px solid #214a39}
 .shadow-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .shadow-title{font-size:15px;font-weight:bold;color:#fbbf24;display:flex;align-items:center;gap:6px}
-.shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:410px;background:#1a362a}
+.shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:430px;background:#1a362a}
 #shadowMap{width:100%;height:100%;z-index:1}
-.map-overlay-btns{position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:6px;flex-wrap:wrap}
-.map-overlay-group{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
-.btn-map-clear{background:#122b21ee;color:#ffffff;border:1px solid #4c7c68;padding:7px 13px;border-radius:20px;font-weight:bold;font-size:12px}
-.btn-map-done{background:#49b618;color:#ffffff;padding:7px 14px;border-radius:20px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000055}
-.btn-map-layer{background:#1e3a8aee;color:#ffffff;border:1px solid #93c5fd;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000055}
-.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:7px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044;pointer-events:auto}
-.map-dir-badge{position:absolute;z-index:450;background:#0f261dd9;color:#fbbf24;border:1px solid #4c7c68;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:bold;pointer-events:none}
-.map-dir-n{top:56px;left:50%;transform:translateX(-50%)}
-.map-dir-s{bottom:10px;left:50%;transform:translateX(-50%)}
-.map-dir-e{top:50%;right:10px;transform:translateY(-50%)}
-.map-dir-w{top:50%;left:10px;transform:translateY(-50%)}
-.map-zoom-badge{position:absolute;bottom:10px;right:10px;z-index:450;background:#0f261dd9;color:#d5e8df;border:1px solid #4c7c68;border-radius:8px;padding:2px 8px;font-size:11px;pointer-events:none}
+.map-bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;background:#163529;border:1px solid #2d624c;border-radius:10px;padding:9px 11px}
+.map-btns-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-map-clear{background:#234738;color:#ffffff;border:1px solid #4c7c68;padding:7px 13px;border-radius:8px;font-weight:bold;font-size:12px}
+.btn-map-done{background:#49b618;color:#ffffff;padding:7px 14px;border-radius:8px;font-weight:bold;font-size:12px}
+.btn-map-loc{background:#ffffff;color:#174b3b;padding:7px 12px;border-radius:8px;font-weight:bold;font-size:12px}
+.map-zoom-txt{font-size:12px;color:#b8d0c5}
 .compass-card-box{background:#163529;border:1px solid #2d624c;border-radius:12px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .compass-dial-wrap{display:flex;align-items:center;gap:12px}
 .compass-dial{width:68px;height:68px;border-radius:50%;background:#0f261d;border:2.5px solid #fbbf24;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 10px #00000055}
@@ -161,7 +155,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
  .toolbar button{flex:1}
  .full{grid-column:auto}
  section{padding:12px}
- .shadow-map-wrap{height:350px}
+ .shadow-map-wrap{height:370px}
 }
 
 @media print{
@@ -624,7 +618,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 <div id="tab-shadow" style="display:none">
 <section>
  <h2>ردیاب موقعیت خورشید، جهت‌یابی و شبیه‌ساز سایه‌اندازی</h2>
- <div class="note">با زدن «📍 موقعیت من» محل دقیق شما شناسایی می‌شود؛ همچنین می‌توانید <b>نشانگر آبی روی نقشه را بکشید</b> و دقیقاً روی سقف ساختمان خود بگذارید، یا با دکمه تغییر نقشه بین نمای ماهواره‌ای با اسم خیابان‌ها و نمای خیابانی جابه‌جا شوید.</div>
+ <div class="note">نشانگر آبی را می‌توانید بکشید و دقیقاً روی محل سقف بگذارید؛ دکمه‌های کنترل هم مرتب زیر نقشه قرار گرفته‌اند تا فضای نقشه کاملاً باز باشد.</div>
 
  <div id="gpsBanner" class="gps-banner">
   <span id="gpsBannerText">📍 برای تشخیص خودکار محل پروژه، لطفاً موقعیت مکانی (Location / GPS) گوشی را روشن کنید و دسترسی را مجاز نمایید.</span>
@@ -637,22 +631,19 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
    <div style="font-size:12px;color:#b8d0c5" id="coordDisplay">مختصات: در انتظار دریافت موقعیت...</div>
   </div>
 
-  <!-- نقشه با زوم بالا تا سطح ۲۲ + تعویض لایه نقشه + پین قابل جابه‌جایی -->
+  <!-- کادر نقشه کاملاً باز و خلوت -->
   <div class="shadow-map-wrap">
-   <div class="map-overlay-btns">
-    <div class="map-overlay-group">
-     <button type="button" class="btn-map-clear" onclick="clearShadowPoints()">پاک کردن</button>
-     <button type="button" class="btn-map-done" onclick="finishShadowPolygon()">تأیید نقاط</button>
-     <button type="button" class="btn-map-layer" id="btnSwitchMapLayer" onclick="switchMapLayer()">🗺️ نقشه: ترکیبی زوم بالا</button>
-    </div>
-    <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)" title="موقعیت من">📍 موقعیت من</button>
-   </div>
-   <div class="map-dir-badge map-dir-n">شمال (N)</div>
-   <div class="map-dir-badge map-dir-e">شرق (E)</div>
-   <div class="map-dir-badge map-dir-s">جنوب (S)</div>
-   <div class="map-dir-badge map-dir-w">غرب (W)</div>
-   <div class="map-zoom-badge" id="mapZoomBadge">بزرگ‌نمایی: 19x</div>
    <div id="shadowMap"></div>
+  </div>
+
+  <!-- نوار دکمه‌ها زیر نقشه -->
+  <div class="map-bottom-bar">
+   <div class="map-btns-row">
+    <button type="button" class="btn-map-clear" onclick="clearShadowPoints()">پاک کردن</button>
+    <button type="button" class="btn-map-done" onclick="finishShadowPolygon()">تأیید نقاط</button>
+    <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)">📍 موقعیت من</button>
+   </div>
+   <div class="map-zoom-txt" id="mapZoomBadge">زوم: 19x</div>
   </div>
 
   <!-- باکس قطب‌نمای زنده گوشی و ثبت جهت در فرم -->
@@ -860,8 +851,6 @@ function calcSolar(){
 let shadowMap = null;
 let userMarker = null;
 let accuracyCircle = null;
-let activeTileLayer = null;
-let currentLayerIdx = 0;
 let shadowPoints = [];
 let obstacleMarkers = [];
 let obstaclePolygon = null;
@@ -874,40 +863,6 @@ let currentAccuracyM = null;
 let userLocatedOnce = false;
 let currentCompassHeading = null;
 let compassActive = false;
-
-const mapLayersConfig = [
- {
-  label: "🗺️ نقشه: ترکیبی زوم بالا",
-  url: "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-  maxNativeZoom: 20,
-  maxZoom: 22
- },
- {
-  label: "🗺️ نقشه: خیابانی و کوچه‌ها",
-  url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  maxNativeZoom: 19,
-  maxZoom: 22
- },
- {
-  label: "🗺️ نقشه: ماهواره‌ای Esri",
-  url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-  maxNativeZoom: 18,
-  maxZoom: 22
- }
-];
-
-function switchMapLayer(){
- if(!shadowMap) return;
- currentLayerIdx = (currentLayerIdx + 1) % mapLayersConfig.length;
- const cfg = mapLayersConfig[currentLayerIdx];
- if(activeTileLayer) shadowMap.removeLayer(activeTileLayer);
- activeTileLayer = L.tileLayer(cfg.url, {
-  maxNativeZoom: cfg.maxNativeZoom,
-  maxZoom: cfg.maxZoom,
-  attribution: ""
- }).addTo(shadowMap);
- document.getElementById("btnSwitchMapLayer").textContent = cfg.label;
-}
 
 function headingToPersianDir(deg){
  const d = ((deg % 360) + 360) % 360;
@@ -1002,10 +957,9 @@ function initShadowMap(){
 
  shadowMap = L.map("shadowMap", { zoomControl: true, maxZoom: 22 }).setView([currentLat, currentLng], 19);
 
- const cfg = mapLayersConfig[0];
- activeTileLayer = L.tileLayer(cfg.url, {
-  maxNativeZoom: cfg.maxNativeZoom,
-  maxZoom: cfg.maxZoom,
+ L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+  maxNativeZoom: 20,
+  maxZoom: 22,
   attribution: ""
  }).addTo(shadowMap);
 
@@ -1021,7 +975,7 @@ function initShadowMap(){
  });
 
  shadowMap.on("zoomend", function(){
-  document.getElementById("mapZoomBadge").textContent = `بزرگ‌نمایی: ${shadowMap.getZoom()}x`;
+  document.getElementById("mapZoomBadge").textContent = `زوم: ${shadowMap.getZoom()}x`;
  });
 
  shadowMap.on("click", function(e){
