@@ -106,6 +106,13 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .shadow-title{font-size:15px;font-weight:bold;color:#fbbf24;display:flex;align-items:center;gap:6px}
 .shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:430px;background:#1a362a}
 #shadowMap{width:100%;height:100%;z-index:1}
+.mini-dir{position:absolute;z-index:450;background:#0f261db8;color:#fde68a;border:1px solid #ffffff33;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:bold;pointer-events:none;line-height:1.4}
+.mini-dir-n{top:8px;left:50%;transform:translateX(-50%)}
+.mini-dir-s{bottom:8px;left:50%;transform:translateX(-50%)}
+.mini-dir-e{top:50%;right:8px;transform:translateY(-50%)}
+.mini-dir-w{top:50%;left:8px;transform:translateY(-50%)}
+.sun-ray-badge{position:absolute;top:8px;right:8px;z-index:450;background:#0f261dd9;color:#fbbf24;border:1px solid #f59e0b88;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:bold;pointer-events:none}
+.sun-icon-pin{font-size:20px;line-height:24px;text-align:center;filter:drop-shadow(0 0 6px #fbbf24)}
 .map-bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;background:#163529;border:1px solid #2d624c;border-radius:10px;padding:9px 11px}
 .map-btns-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn-map-clear{background:#234738;color:#ffffff;border:1px solid #4c7c68;padding:7px 13px;border-radius:8px;font-weight:bold;font-size:12px}
@@ -631,8 +638,13 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
    <div style="font-size:12px;color:#b8d0c5" id="coordDisplay">مختصات: در انتظار دریافت موقعیت...</div>
   </div>
 
-  <!-- کادر نقشه کاملاً باز و خلوت -->
+  <!-- کادر نقشه باز با جهت‌های ریز و نمایش جهت تابش خورشید -->
   <div class="shadow-map-wrap">
+   <div class="mini-dir mini-dir-n">ش N</div>
+   <div class="mini-dir mini-dir-e">شرق E</div>
+   <div class="mini-dir mini-dir-s">ج S</div>
+   <div class="mini-dir mini-dir-w">غرب W</div>
+   <div class="sun-ray-badge" id="sunRayBadge">تابش: --</div>
    <div id="shadowMap"></div>
   </div>
 
@@ -855,6 +867,7 @@ let shadowPoints = [];
 let obstacleMarkers = [];
 let obstaclePolygon = null;
 let sunRayLine = null;
+let sunIconMarker = null;
 let shadowConePoly = null;
 let polygonLocked = false;
 let currentLat = 36.2126;
@@ -1092,8 +1105,10 @@ function clearShadowPoints(){
  obstacleMarkers = [];
  if(obstaclePolygon){ shadowMap.removeLayer(obstaclePolygon); obstaclePolygon = null; }
  if(sunRayLine){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
+ if(sunIconMarker){ shadowMap.removeLayer(sunIconMarker); sunIconMarker = null; }
  if(shadowConePoly){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
  document.getElementById("polyStatus").value = "پاک شد — روی نقشه بزنید تا نقاط جدید ثبت شود";
+ updateSolarSimulation();
 }
 
 function calcSunPosition(dateObj, lat, lng){
@@ -1176,6 +1191,8 @@ function updateSolarSimulation(){
  const d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10), Math.floor(sliderMins/60), sliderMins%60, 0);
 
  const sun = calcSunPosition(d, currentLat, currentLng);
+ const sunDirName = headingToPersianDir(sun.azimuth).name;
+ const rayBadge = document.getElementById("sunRayBadge");
 
  document.getElementById("sunRiseVal").textContent = formatMinutesToHHMM(sun.sunriseMin);
  document.getElementById("sunSetVal").textContent = formatMinutesToHHMM(sun.sunsetMin);
@@ -1183,6 +1200,12 @@ function updateSolarSimulation(){
  document.getElementById("sunElevVal").textContent = sun.elevation.toFixed(1) + "°";
  document.getElementById("sunAzimVal").textContent = sun.azimuth.toFixed(1) + "°";
  document.getElementById("sliderTimeLabel").textContent = formatMinutesToHHMM(sliderMins);
+
+ if(rayBadge){
+  rayBadge.textContent = sun.elevation > 0.5
+   ? `☀️ تابش از: ${sunDirName} (${sun.azimuth.toFixed(0)}°)`
+   : `🌙 زیر افق (عدم تابش)`;
+ }
 
  let shadowLen = 0;
  if(sun.elevation > 0.5 && obsHeight > 0){
@@ -1197,18 +1220,31 @@ function updateSolarSimulation(){
 
  if(shadowMap){
   if(sunRayLine){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
+  if(sunIconMarker){ shadowMap.removeLayer(sunIconMarker); sunIconMarker = null; }
   if(shadowConePoly){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
 
   const centerPt = shadowPoints.length > 0
    ? [shadowPoints.reduce((s,p)=>s+p.lat,0)/shadowPoints.length, shadowPoints.reduce((s,p)=>s+p.lng,0)/shadowPoints.length]
    : [currentLat, currentLng];
 
-  const sunEnd = destPoint(centerPt[0], centerPt[1], sun.azimuth, 35);
-  sunRayLine = L.polyline([centerPt, sunEnd], {
-   color: "#fbbf24",
-   weight: 3,
-   dashArray: "6, 6"
-  }).addTo(shadowMap);
+  if(sun.elevation > 0.5){
+   const sunSourcePt = destPoint(centerPt[0], centerPt[1], sun.azimuth, 32);
+   sunRayLine = L.polyline([sunSourcePt, centerPt], {
+    color: "#fbbf24",
+    weight: 3,
+    dashArray: "6, 6"
+   }).addTo(shadowMap);
+
+   sunIconMarker = L.marker(sunSourcePt, {
+    interactive: false,
+    icon: L.divIcon({
+     className: "sun-icon-pin",
+     html: "☀️",
+     iconSize: [24, 24],
+     iconAnchor: [12, 12]
+    })
+   }).addTo(shadowMap);
+  }
 
   if(sun.elevation > 0.5 && shadowLen > 0){
    const shadowBearing = (sun.azimuth + 180) % 360;
