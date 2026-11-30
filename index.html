@@ -113,6 +113,10 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .mini-dir-w{top:50%;left:8px;transform:translateY(-50%)}
 .sun-ray-badge{position:absolute;top:8px;right:8px;z-index:450;background:#0f261de6;color:#fbbf24;border:1px solid #f59e0b99;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:bold;pointer-events:none;line-height:1.5}
 .sun-icon-pin{font-size:22px;line-height:24px;text-align:center;filter:drop-shadow(0 0 6px #fbbf24)}
+
+.solar-panel-pin{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#1d4ed8 0%,#0f172a 100%);border:2px solid #fbbf24;box-shadow:0 3px 10px rgba(0,0,0,.45);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1px;padding:2px;cursor:grab}
+.solar-panel-pin span{background:rgba(56,189,248,.28);border:1px solid rgba(186,230,253,.45);border-radius:1px}
+
 .map-bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;background:#163529;border:1px solid #2d624c;border-radius:10px;padding:9px 11px}
 .map-btns-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn-map-clear{background:#234738;color:#ffffff;border:1px solid #4c7c68;padding:7px 13px;border-radius:8px;font-weight:bold;font-size:12px}
@@ -1184,10 +1188,18 @@ function initShadowMap(){
   attribution: ""
  }).addTo(shadowMap);
 
+ const solarPanelIcon = L.divIcon({
+  className: "",
+  html: `<div class="solar-panel-pin" title="پنل خورشیدی — برای جابه‌جایی بکشید"><span></span><span></span><span></span><span></span><span></span><span></span></div>`,
+  iconSize: [34, 26],
+  iconAnchor: [17, 13]
+ });
+
  userMarker = L.marker([currentLat, currentLng], {
+  icon: solarPanelIcon,
   draggable: true,
-  title: "برای تنظیم دقیق محل نصب، این نشانگر را بکشید"
- }).addTo(shadowMap).bindPopup("<b>محل نصب / موقعیت شما</b><br>برای تنظیم دقیق، این پین را بکشید و رها کنید.");
+  title: "برای تنظیم دقیق محل نصب پنل، این پنل را بکشید"
+ }).addTo(shadowMap).bindPopup("<b>محل نصب پنل خورشیدی</b><br>برای تنظیم دقیق، پنل را بکشید و رها کنید.");
 
  userMarker.on("dragend", function(ev){
   const pos = ev.target.getLatLng();
@@ -1457,8 +1469,9 @@ function updateSolarSimulation(){
    : [currentLat, currentLng];
 
   if(sun.elevation > 0.5){
-   const sunSourcePt = destPoint(centerPt[0], centerPt[1], sun.azimuth, 32);
-   sunRayLine = L.polyline([sunSourcePt, centerPt], {
+   const panelPt = [currentLat, currentLng];
+   const sunSourcePt = destPoint(panelPt[0], panelPt[1], sun.azimuth, 32);
+   sunRayLine = L.polyline([sunSourcePt, panelPt], {
     color: "#fbbf24",
     weight: 3,
     dashArray: "6, 6"
