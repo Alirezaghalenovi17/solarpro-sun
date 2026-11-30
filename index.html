@@ -119,6 +119,23 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .btn-map-done{background:#49b618;color:#ffffff;padding:7px 14px;border-radius:8px;font-weight:bold;font-size:12px}
 .btn-map-loc{background:#ffffff;color:#174b3b;padding:7px 12px;border-radius:8px;font-weight:bold;font-size:12px}
 .map-zoom-txt{font-size:12px;color:#b8d0c5}
+
+.zone-metrics-bar{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ margin-top:10px;
+}
+.zone-metric-card{
+ background:#163529;
+ border:1px solid #356953;
+ border-radius:10px;
+ padding:8px 10px;
+ text-align:center;
+}
+.zone-metric-card .zm-lbl{font-size:11px;color:#b8d0c5}
+.zone-metric-card .zm-val{font-size:15px;font-weight:bold;color:#fbbf24;margin-top:2px}
+
 .compass-card-box{background:#163529;border:1px solid #2d624c;border-radius:12px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .compass-dial-wrap{display:flex;align-items:center;gap:12px}
 .compass-dial{width:68px;height:68px;border-radius:50%;background:#0f261d;border:2.5px solid #fbbf24;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 10px #00000055}
@@ -155,7 +172,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 #pdf-report-template{display:none}
 
 @media(max-width:650px){
- .grid,.grid-3,.calc-results,.shadow-controls-grid{grid-template-columns:1fr}
+ .grid,.grid-3,.calc-results,.shadow-controls-grid,.zone-metrics-bar{grid-template-columns:1fr}
  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .photo img{height:150px}
  .toolbar{position:static}
@@ -166,16 +183,23 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 }
 
 @media print{
- @page{size:A4;margin:13mm 11mm}
+ @page{size:A4;margin:12mm 11mm}
  body{background:white;font-size:10pt;line-height:1.65;color:#1c2621;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,main,footer,.no-print{display:none!important}
  #pdf-report-template{display:block!important;width:100%}
- .rpt-header{background:linear-gradient(135deg,#174b3b 0%,#236852 100%)!important;color:#ffffff!important;padding:14px 16px;border-radius:8px;margin-bottom:12px;border-bottom:4px solid #d97706!important;display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .rpt-cover-card{border:1.5px solid #c6dad0;border-radius:10px;padding:12px;background:#fbfdfb!important;margin-bottom:14px;page-break-after:always}
+ .rpt-header{background:linear-gradient(135deg,#174b3b 0%,#236852 100%)!important;color:#ffffff!important;padding:13px 15px;border-radius:8px;margin-bottom:11px;border-bottom:4px solid #d97706!important;display:flex;justify-content:space-between;align-items:center;gap:12px}
  .rpt-header-main{text-align:right}
  .rpt-header h1{font-size:14.5pt;color:#ffffff!important;margin:0 0 4px}
  .rpt-header p{font-size:9pt;margin:0;color:#e6f2ec!important}
  .rpt-badge{background:#d97706!important;color:#ffffff!important;padding:5px 10px;border-radius:6px;font-size:8.5pt;font-weight:bold;white-space:nowrap}
- .rpt-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+ .rpt-cover-map-box{border:1px solid #b4c7bd;border-radius:8px;padding:10px;background:#ffffff!important;margin:10px 0}
+ .rpt-cover-map-title{font-size:9.5pt;font-weight:bold;color:#174b3b;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+ .rpt-cover-map-img{width:100%;max-height:250px;object-fit:contain;border-radius:6px;border:1px solid #d8e2dc;background:#f7fbf9}
+ .rpt-zone-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+ .rpt-zone-pill{border:1px solid #d97706;background:#fffaf2!important;border-radius:6px;padding:6px 8px;text-align:center;font-size:8.8pt}
+ .rpt-zone-pill b{display:block;font-size:10.5pt;color:#b45309;margin-top:2px}
+ .rpt-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
  .rpt-kpi{border:1px solid #c6dad0;border-top:3px solid #174b3b;border-radius:6px;padding:7px 8px;background:#f7fbf9!important;text-align:center}
  .rpt-kpi.amber{border-top-color:#d97706;background:#fffaf2!important}
  .rpt-kpi .k-lbl{font-size:8.2pt;color:#4f6158}
@@ -625,7 +649,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 <div id="tab-shadow" style="display:none">
 <section>
  <h2>ردیاب موقعیت خورشید، جهت‌یابی و شبیه‌ساز سایه‌اندازی</h2>
- <div class="note">نشانگر آبی را می‌توانید بکشید و دقیقاً روی محل سقف بگذارید؛ دکمه‌های کنترل هم مرتب زیر نقشه قرار گرفته‌اند تا فضای نقشه کاملاً باز باشد.</div>
+ <div class="note">نشانگر آبی را می‌توانید بکشید و دقیقاً روی محل سقف بگذارید؛ نقاط محدوده را روی نقشه بزنید تا طول، عرض و مساحت خودکار محاسبه شود.</div>
 
  <div id="gpsBanner" class="gps-banner">
   <span id="gpsBannerText">📍 برای تشخیص خودکار محل پروژه، لطفاً موقعیت مکانی (Location / GPS) گوشی را روشن کنید و دسترسی را مجاز نمایید.</span>
@@ -656,6 +680,22 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
     <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)">📍 موقعیت من</button>
    </div>
    <div class="map-zoom-txt" id="mapZoomBadge">زوم: 19x</div>
+  </div>
+
+  <!-- نمایش خودکار طول، عرض و مساحت محدوده رسم‌شده روی نقشه -->
+  <div class="zone-metrics-bar">
+   <div class="zone-metric-card">
+    <div class="zm-lbl">طول تقریبی محدوده</div>
+    <div class="zm-val" id="zoneLengthVal">-</div>
+   </div>
+   <div class="zone-metric-card">
+    <div class="zm-lbl">عرض تقریبی محدوده</div>
+    <div class="zm-val" id="zoneWidthVal">-</div>
+   </div>
+   <div class="zone-metric-card">
+    <div class="zm-lbl">مساحت محدوده (m²)</div>
+    <div class="zm-val" id="zoneAreaVal">-</div>
+   </div>
   </div>
 
   <!-- باکس قطب‌نمای زنده گوشی و ثبت جهت در فرم -->
@@ -748,7 +788,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 </main>
 
 <!-- ========================================================= -->
-<!-- قالب خروجی PDF (گزارش فنی ۷ بخشی + اطلاعات سایه‌سنجی)    -->
+<!-- قالب خروجی PDF (گزارش فنی ۷ بخشی + جلد و ابعاد محدوده)   -->
 <!-- ========================================================= -->
 <div id="pdf-report-template"></div>
 
@@ -881,6 +921,172 @@ let userLocatedOnce = false;
 let currentCompassHeading = null;
 let compassActive = false;
 
+/* محاسبه طول، عرض و مساحت چندضلعی/مستطیل روی نقشه به متر و مترمربع */
+function computeZoneDimensions(pts){
+ if(!pts || pts.length < 2){
+  return { lengthM: 0, widthM: 0, areaM2: 0, hasArea: false };
+ }
+ const lat0 = pts.reduce((s,p)=>s+p.lat,0)/pts.length;
+ const mPerDegLat = 111132.92 - 559.82 * Math.cos(2 * lat0 * Math.PI / 180) + 1.175 * Math.cos(4 * lat0 * Math.PI / 180);
+ const mPerDegLng = 111412.84 * Math.cos(lat0 * Math.PI / 180) - 93.5 * Math.cos(3 * lat0 * Math.PI / 180);
+
+ const xy = pts.map(p => ({
+  x: (p.lng - pts[0].lng) * mPerDegLng,
+  y: (p.lat - pts[0].lat) * mPerDegLat
+ }));
+
+ const edges = [];
+ for(let i = 0; i < xy.length; i++){
+  const a = xy[i];
+  const b = xy[(i + 1) % xy.length];
+  if(pts.length === 2 && i === 1) break;
+  const dist = Math.hypot(b.x - a.x, b.y - a.y);
+  if(dist > 0) edges.push(dist);
+ }
+
+ let lengthM = 0;
+ let widthM = 0;
+
+ if(edges.length === 1){
+  lengthM = edges[0];
+  widthM = 0;
+ } else if(edges.length >= 2){
+  const sorted = [...edges].sort((a,b)=>b-a);
+  lengthM = sorted[0];
+  widthM = sorted[1];
+ }
+
+ let areaM2 = 0;
+ let hasArea = false;
+ if(pts.length >= 3){
+  let sum = 0;
+  for(let i = 0; i < xy.length; i++){
+   const p1 = xy[i];
+   const p2 = xy[(i + 1) % xy.length];
+   sum += (p1.x * p2.y - p2.x * p1.y);
+  }
+  areaM2 = Math.abs(sum) / 2;
+  hasArea = true;
+ }
+
+ return { lengthM, widthM, areaM2, hasArea };
+}
+
+function updateZoneMetricsUI(){
+ const dim = computeZoneDimensions(shadowPoints);
+ const lenEl = document.getElementById("zoneLengthVal");
+ const widEl = document.getElementById("zoneWidthVal");
+ const areaEl = document.getElementById("zoneAreaVal");
+
+ if(!lenEl || !widEl || !areaEl) return;
+
+ if(shadowPoints.length === 0){
+  lenEl.textContent = "-";
+  widEl.textContent = "-";
+  areaEl.textContent = "-";
+  return;
+ }
+
+ lenEl.textContent = dim.lengthM > 0 ? `${dim.lengthM.toFixed(1)} متر` : "-";
+ widEl.textContent = dim.widthM > 0 ? `${dim.widthM.toFixed(1)} متر` : (shadowPoints.length === 2 ? "فقط ۱ ضلع" : "-");
+ areaEl.textContent = dim.hasArea ? `${dim.areaM2.toFixed(1)} m²` : "حداقل ۳ نقطه";
+}
+
+/* ساخت تصویر شماتیک برداری از محدوده رسم‌شده برای درج مطمئن در جلد گزارش PDF */
+function renderZoneSnapshotDataUrl(){
+ const canvas = document.createElement("canvas");
+ canvas.width = 680;
+ canvas.height = 260;
+ const ctx = canvas.getContext("2d");
+
+ ctx.fillStyle = "#f2f7f4";
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+ ctx.strokeStyle = "#dce8e1";
+ ctx.lineWidth = 1;
+ for(let x = 0; x < canvas.width; x += 34){
+  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+ }
+ for(let y = 0; y < canvas.height; y += 34){
+  ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+ }
+
+ ctx.fillStyle = "#174b3b";
+ ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+ ctx.textAlign = "center";
+ ctx.fillText("شمال (N)", canvas.width / 2, 20);
+ ctx.fillText("جنوب (S)", canvas.width / 2, canvas.height - 10);
+ ctx.textAlign = "right";
+ ctx.fillText("شرق (E)", canvas.width - 14, canvas.height / 2);
+ ctx.textAlign = "left";
+ ctx.fillText("غرب (W)", 14, canvas.height / 2);
+
+ const dim = computeZoneDimensions(shadowPoints);
+
+ if(shadowPoints.length >= 2){
+  const lats = shadowPoints.map(p => p.lat);
+  const lngs = shadowPoints.map(p => p.lng);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+
+  const spanLat = Math.max(maxLat - minLat, 0.00008);
+  const spanLng = Math.max(maxLng - minLng, 0.00008);
+  const padX = 110, padY = 55;
+  const usableW = canvas.width - padX * 2;
+  const usableH = canvas.height - padY * 2;
+
+  const toCanvasPt = (p) => {
+   const nx = (p.lng - minLng) / spanLng;
+   const ny = (maxLat - p.lat) / spanLat;
+   return {
+    x: padX + nx * usableW,
+    y: padY + ny * usableH
+   };
+  };
+
+  const cPts = shadowPoints.map(toCanvasPt);
+
+  ctx.beginPath();
+  cPts.forEach((pt, idx) => {
+   if(idx === 0) ctx.moveTo(pt.x, pt.y);
+   else ctx.lineTo(pt.x, pt.y);
+  });
+  if(cPts.length >= 3) ctx.closePath();
+
+  ctx.fillStyle = "rgba(251, 191, 36, 0.36)";
+  ctx.fill();
+  ctx.strokeStyle = "#d97706";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  cPts.forEach((pt, i) => {
+   ctx.beginPath();
+   ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+   ctx.fillStyle = "#174b3b";
+   ctx.fill();
+   ctx.fillStyle = "#1c2621";
+   ctx.font = "11px Tahoma, Arial, sans-serif";
+   ctx.textAlign = "center";
+   ctx.fillText(`P${i + 1}`, pt.x, pt.y - 8);
+  });
+
+  ctx.fillStyle = "#143d30";
+  ctx.font = "bold 12px Tahoma, Arial, sans-serif";
+  ctx.textAlign = "center";
+  const summaryLine = `طول تقریبی: ${dim.lengthM ? dim.lengthM.toFixed(1) + " m" : "-"}   |   عرض تقریبی: ${dim.widthM ? dim.widthM.toFixed(1) + " m" : "-"}   |   مساحت: ${dim.hasArea ? dim.areaM2.toFixed(1) + " m²" : "-"}`;
+  ctx.fillText(summaryLine, canvas.width / 2, canvas.height - 28);
+ } else {
+  ctx.fillStyle = "#315b49";
+  ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`موقعیت ثبت‌شده: ${currentLat.toFixed(6)} , ${currentLng.toFixed(6)}`, canvas.width / 2, canvas.height / 2 - 8);
+  ctx.font = "12px Tahoma, Arial, sans-serif";
+  ctx.fillText("نقطه‌ای روی نقشه سایه‌سنجی ثبت نشده است", canvas.width / 2, canvas.height / 2 + 16);
+ }
+
+ return canvas.toDataURL("image/png");
+}
+
 function headingToPersianDir(deg){
  const d = ((deg % 360) + 360) % 360;
  const dirs = [
@@ -1002,6 +1208,7 @@ function initShadowMap(){
   addShadowPoint(e.latlng);
  });
 
+ updateZoneMetricsUI();
  updateSolarSimulation();
 }
 
@@ -1087,6 +1294,7 @@ function addShadowPoint(latlng){
   }).addTo(shadowMap);
  }
  document.getElementById("polyStatus").value = `${shadowPoints.length} نقطه ثبت شد (برای تکمیل «تأیید نقاط» را بزنید)`;
+ updateZoneMetricsUI();
  updateSolarSimulation();
 }
 
@@ -1096,20 +1304,26 @@ function finishShadowPolygon(){
   return;
  }
  polygonLocked = true;
- document.getElementById("polyStatus").value = `محدوده مانع با ${shadowPoints.length} نقطه تثبیت شد`;
+ const dim = computeZoneDimensions(shadowPoints);
+ const summary = dim.hasArea
+  ? `تثبیت شد (${shadowPoints.length} نقطه | مساحت: ${dim.areaM2.toFixed(1)} m²)`
+  : `تثبیت شد (${shadowPoints.length} نقطه)`;
+ document.getElementById("polyStatus").value = summary;
+ updateZoneMetricsUI();
  updateSolarSimulation();
 }
 
 function clearShadowPoints(){
  shadowPoints = [];
  polygonLocked = false;
- obstacleMarkers.forEach(m => shadowMap.removeLayer(m));
+ obstacleMarkers.forEach(m => { if(shadowMap) shadowMap.removeLayer(m); });
  obstacleMarkers = [];
- if(obstaclePolygon){ shadowMap.removeLayer(obstaclePolygon); obstaclePolygon = null; }
- if(sunRayLine){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
- if(sunIconMarker){ shadowMap.removeLayer(sunIconMarker); sunIconMarker = null; }
- if(shadowConePoly){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
+ if(obstaclePolygon && shadowMap){ shadowMap.removeLayer(obstaclePolygon); obstaclePolygon = null; }
+ if(sunRayLine && shadowMap){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
+ if(sunIconMarker && shadowMap){ shadowMap.removeLayer(sunIconMarker); sunIconMarker = null; }
+ if(shadowConePoly && shadowMap){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
  document.getElementById("polyStatus").value = "پاک شد — روی نقشه بزنید تا نقاط جدید ثبت شود";
+ updateZoneMetricsUI();
  updateSolarSimulation();
 }
 
@@ -1154,7 +1368,6 @@ function calcSunPosition(dateObj, lat, lng){
  const zenithRad = Math.acos(Math.min(1, Math.max(-1, cosZenith)));
  const elevation = 90 - zenithRad * deg;
 
- /* زاویه سمت خورشید (Azimuth): 0° شمال، 90° شرق، 180° جنوب، 270° غرب */
  let azimuth = 180;
  const sinZenith = Math.sin(zenithRad);
  if(Math.abs(sinZenith * Math.cos(latRad)) > 1e-5){
@@ -1285,7 +1498,7 @@ function updateSolarSimulation(){
 }
 
 /* ========================================================= */
-/* ساخت خودکار گزارش فنی ۷ بخشی + سایه‌سنجی برای PDF          */
+/* ساخت خودکار گزارش فنی ۷ بخشی + جلد و ابعاد محدوده برای PDF */
 /* ========================================================= */
 function val(key){
  const el=document.querySelector('[data-key="'+key+'"]');
@@ -1329,6 +1542,12 @@ function generatePdfReport(){
  const compassSummary = currentCompassHeading !== null
   ? `${headingToPersianDir(currentCompassHeading).name} (${currentCompassHeading.toFixed(0)}°)`
   : "ثبت نشده";
+
+ const zoneDim = computeZoneDimensions(shadowPoints);
+ const zoneLenText = zoneDim.lengthM > 0 ? `${zoneDim.lengthM.toFixed(1)} متر` : (val("roofLength") !== "-" ? `${val("roofLength")} متر` : "-");
+ const zoneWidText = zoneDim.widthM > 0 ? `${zoneDim.widthM.toFixed(1)} متر` : (val("roofWidth") !== "-" ? `${val("roofWidth")} متر` : "-");
+ const zoneAreaText = zoneDim.hasArea ? `${zoneDim.areaM2.toFixed(1)} m²` : (val("roofArea") !== "-" ? `${val("roofArea")} m²` : "-");
+ const coverMapImgUrl = renderZoneSnapshotDataUrl();
 
  let loadRowsHtml = "";
  let rowIdx = 1;
@@ -1394,38 +1613,53 @@ function generatePdfReport(){
 
  const rpt = document.getElementById("pdf-report-template");
  rpt.innerHTML = `
-  <div class="rpt-header">
-   <div class="rpt-header-main">
-    <h1>گزارش فنی بازدید و طراحی اولیه نیروگاه خورشیدی</h1>
-    <p>پروژه: <b>${val("projectName")}</b> &nbsp;|&nbsp; کارفرما: <b>${val("company")}</b> &nbsp;|&nbsp; تاریخ: <b>${val("visitDate")}</b></p>
+  <div class="rpt-cover-card">
+   <div class="rpt-header">
+    <div class="rpt-header-main">
+     <h1>گزارش فنی بازدید و طراحی اولیه نیروگاه خورشیدی</h1>
+     <p>پروژه: <b>${val("projectName")}</b> &nbsp;|&nbsp; کارفرما: <b>${val("company")}</b> &nbsp;|&nbsp; تاریخ: <b>${val("visitDate")}</b></p>
+    </div>
+    <div class="rpt-badge">جلد گزارش مهندسی PDF</div>
    </div>
-   <div class="rpt-badge">گزارش مهندسی PDF</div>
-  </div>
 
-  <div class="rpt-kpi-grid">
-   <div class="rpt-kpi">
-    <div class="k-lbl">ظرفیت آرایه خورشیدی</div>
-    <div class="k-val">${totalKwp} kWp</div>
-    <div class="k-sub">${panelCount} پنل (${panelWatt}W)</div>
+   <div class="rpt-kpi-grid">
+    <div class="rpt-kpi">
+     <div class="k-lbl">ظرفیت آرایه خورشیدی</div>
+     <div class="k-val">${totalKwp} kWp</div>
+     <div class="k-sub">${panelCount} پنل (${panelWatt}W)</div>
+    </div>
+    <div class="rpt-kpi amber">
+     <div class="k-lbl">اینورتر پیشنهادی</div>
+     <div class="k-val">${invPower} kW</div>
+     <div class="k-sub">هم‌زمان: ${cTotalKw} kW</div>
+    </div>
+    <div class="rpt-kpi">
+     <div class="k-lbl">مصرف انرژی روزانه</div>
+     <div class="k-val">${cDailyKwh} kWh</div>
+     <div class="k-sub">برآورد ماشین‌حساب</div>
+    </div>
+    ${batKpiHtml}
    </div>
-   <div class="rpt-kpi amber">
-    <div class="k-lbl">اینورتر پیشنهادی</div>
-    <div class="k-val">${invPower} kW</div>
-    <div class="k-sub">هم‌زمان: ${cTotalKw} kW</div>
-   </div>
-   <div class="rpt-kpi">
-    <div class="k-lbl">مصرف انرژی روزانه</div>
-    <div class="k-val">${cDailyKwh} kWh</div>
-    <div class="k-sub">برآورد ماشین‌حساب</div>
-   </div>
-   ${batKpiHtml}
-  </div>
 
-  <table class="rpt-kv">
-   <tr><td><b>نام بازدیدکننده:</b> ${val("visitor")}</td><td><b>مسئول حاضر در محل:</b> ${val("siteContact")} (${val("sitePhone")})</td></tr>
-   <tr><td><b>نوع سیستم:</b> ${val("systemType") !== "-" ? val("systemType") : cModeText}</td><td><b>ظرفیت مدنظر / محاسباتی:</b> ${f.capacity ? f.capacity+" kW" : totalKwp+" kWp"}</td></tr>
-   <tr><td colspan="2"><b>نشانی پروژه:</b> ${val("address")}</td></tr>
-  </table>
+   <table class="rpt-kv">
+    <tr><td><b>نام بازدیدکننده:</b> ${val("visitor")}</td><td><b>مسئول حاضر در محل:</b> ${val("siteContact")} (${val("sitePhone")})</td></tr>
+    <tr><td><b>نوع سیستم:</b> ${val("systemType") !== "-" ? val("systemType") : cModeText}</td><td><b>مختصات محل:</b> ${shCoords}</td></tr>
+    <tr><td colspan="2"><b>نشانی پروژه:</b> ${val("address")}</td></tr>
+   </table>
+
+   <div class="rpt-cover-map-box">
+    <div class="rpt-cover-map-title">
+     <span>جانمایی و محدوده علامت‌گذاری‌شده روی نقشه</span>
+     <span style="font-size:8.5pt;color:#5a6c63">تعداد نقاط: ${shadowPoints.length}</span>
+    </div>
+    <img class="rpt-cover-map-img" src="${coverMapImgUrl}" alt="نقشه محدوده پروژه">
+    <div class="rpt-zone-summary">
+     <div class="rpt-zone-pill">طول محدوده<b>${zoneLenText}</b></div>
+     <div class="rpt-zone-pill">عرض محدوده<b>${zoneWidText}</b></div>
+     <div class="rpt-zone-pill">مساحت محدوده<b>${zoneAreaText}</b></div>
+    </div>
+   </div>
+  </div>
 
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش اول: بررسی جانمایی و آرایش فیزیکی پنل‌های خورشیدی</div>
@@ -1440,8 +1674,8 @@ function generatePdfReport(){
     <thead><tr><th>شرح</th><th>مقدار</th><th>شرح</th><th>مقدار</th></tr></thead>
     <tbody>
      <tr><td>محل نصب پنل</td><td>${val("installPlace")}</td><td>نوع سطح یا سقف</td><td>${val("roofType")}</td></tr>
-     <tr><td>طول فضای قابل بررسی (متر)</td><td>${val("roofLength")}</td><td>عرض فضای قابل بررسی (متر)</td><td>${val("roofWidth")}</td></tr>
-     <tr><td>مساحت کل فضای نصب (m²)</td><td>${val("roofArea")}</td><td>مساحت قابل نصب بدون مانع (m²)</td><td>${val("usableArea")}</td></tr>
+     <tr><td>طول فضای قابل بررسی (متر)</td><td>${zoneLenText}</td><td>عرض فضای قابل بررسی (متر)</td><td>${zoneWidText}</td></tr>
+     <tr><td>مساحت کل فضای نصب (m²)</td><td>${zoneAreaText}</td><td>مساحت قابل نصب بدون مانع (m²)</td><td>${val("usableArea")}</td></tr>
      <tr><td>روش نصب احتمالی</td><td>${val("mountMethod")}</td><td>نوع سازه زیر سقف</td><td>${val("structureType")}</td></tr>
     </tbody>
    </table>
@@ -1520,6 +1754,7 @@ function generatePdfReport(){
     <tbody>
      <tr><td>ظرفیت کل پنل‌ها (kWp)</td><td>${totalKwp}</td></tr>
      <tr><td>تعداد پنل‌ها</td><td>${panelCount} عدد (${panelWatt} وات)</td></tr>
+     <tr><td>ابعاد و مساحت محدوده نقشه</td><td>طول: ${zoneLenText} | عرض: ${zoneWidText} | مساحت: ${zoneAreaText}</td></tr>
      <tr><td>زاویه Tilt / جهت Azimuth</td><td>${val("tilt")} / ${val("orientation")} (${compassSummary})</td></tr>
      <tr><td>برند و مدل اینورتر</td><td>${val("inverterModel")}</td></tr>
      <tr><td>توان نامی اینورتر (kW)</td><td>${invPower}</td></tr>
