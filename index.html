@@ -100,7 +100,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .res-box.disabled-box{opacity:0.55;background:#f1f4f2}
 .bat-settings-wrap.disabled-wrap{opacity:0.55;pointer-events:none}
 
-/* استایل بخش ردیاب خورشید و سایه‌سنجی */
+/* استایل بخش ردیاب خورشید و سایه‌سنجی + قطب‌نمای زنده */
 .shadow-app{background:#0f261d;color:#f3f7f5;border-radius:14px;padding:14px;border:1px solid #214a39}
 .shadow-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .shadow-title{font-size:15px;font-weight:bold;color:#fbbf24;display:flex;align-items:center;gap:6px}
@@ -110,7 +110,20 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .map-overlay-group{display:flex;gap:8px;pointer-events:auto}
 .btn-map-clear{background:#122b21ee;color:#ffffff;border:1px solid #4c7c68;padding:8px 16px;border-radius:20px;font-weight:bold;font-size:12.5px}
 .btn-map-done{background:#49b618;color:#ffffff;padding:8px 18px;border-radius:20px;font-weight:bold;font-size:12.5px;box-shadow:0 2px 8px #00000055}
-.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044}
+.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044;pointer-events:auto}
+.map-dir-badge{position:absolute;z-index:450;background:#0f261dd9;color:#fbbf24;border:1px solid #4c7c68;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:bold;pointer-events:none}
+.map-dir-n{top:54px;left:50%;transform:translateX(-50%)}
+.map-dir-s{bottom:10px;left:50%;transform:translateX(-50%)}
+.map-dir-e{top:50%;right:10px;transform:translateY(-50%)}
+.map-dir-w{top:50%;left:10px;transform:translateY(-50%)}
+.compass-card-box{background:#163529;border:1px solid #2d624c;border-radius:12px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compass-dial-wrap{display:flex;align-items:center;gap:12px}
+.compass-dial{width:68px;height:68px;border-radius:50%;background:#0f261d;border:2.5px solid #fbbf24;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 10px #00000055}
+.compass-needle{width:4px;height:46px;background:linear-gradient(to top,#e2e8f0 50%,#ef4444 50%);border-radius:4px;transform-origin:center center;transition:transform .12s linear}
+.compass-n-lbl{position:absolute;top:2px;font-size:9.5px;font-weight:bold;color:#ef4444}
+.compass-info b{display:block;font-size:14px;color:#ffffff}
+.compass-info span{display:block;font-size:11.5px;color:#b8d0c5}
+.compass-actions{display:flex;gap:8px;flex-wrap:wrap}
 .gps-banner{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:9px;padding:9px 12px;font-size:12.5px;margin-bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .solar-card-white{background:#ffffff;color:#1c2621;border-radius:14px;padding:14px;margin-top:12px}
 .solar-sun-row{display:flex;justify-content:space-between;align-items:center;text-align:center;border-bottom:1px solid #e5ece8;padding-bottom:10px;margin-bottom:12px}
@@ -604,11 +617,11 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 </div>
 
 <!-- ========================================================= -->
-<!-- بخش سوم: ردیاب خورشید و سایه‌سنجی (تمام فارسی)             -->
+<!-- بخش سوم: ردیاب خورشید و سایه‌سنجی + قطب‌نمای زنده        -->
 <!-- ========================================================= -->
 <div id="tab-shadow" style="display:none">
 <section>
- <h2>ردیاب موقعیت خورشید و شبیه‌ساز سایه‌اندازی</h2>
+ <h2>ردیاب موقعیت خورشید، جهت‌یابی و شبیه‌ساز سایه‌اندازی</h2>
  <div class="note">برای بررسی سایه موانع (دیوار، ساختمان مجاور، دودکش یا درخت) روی محل نصب پنل‌ها، ابتدا دسترسی موقعیت (GPS) را روشن کنید، سپس روی نقشه نقاط مانع را علامت بزنید و با اسلایدر زمان، جهت و طول سایه را در طول روز بررسی کنید.</div>
 
  <div id="gpsBanner" class="gps-banner">
@@ -618,11 +631,11 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 
  <div class="shadow-app">
   <div class="shadow-top-bar">
-   <div class="shadow-title">☀️ ردیاب سایه خورشید (Sun Shadow Tracker)</div>
+   <div class="shadow-title">☀️ ردیاب سایه خورشید و جهت‌یابی</div>
    <div style="font-size:12px;color:#b8d0c5" id="coordDisplay">مختصات: در انتظار دریافت موقعیت...</div>
   </div>
 
-  <!-- نقشه ماهواره‌ای با دکمه‌های روی نقشه -->
+  <!-- نقشه ماهواره‌ای با نشانگر جهت‌های اصلی و دکمه‌های روی نقشه -->
   <div class="shadow-map-wrap">
    <div class="map-overlay-btns">
     <div class="map-overlay-group">
@@ -631,7 +644,29 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
     </div>
     <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)" title="موقعیت من">📍 موقعیت من</button>
    </div>
+   <div class="map-dir-badge map-dir-n">شمال (N)</div>
+   <div class="map-dir-badge map-dir-e">شرق (E)</div>
+   <div class="map-dir-badge map-dir-s">جنوب (S)</div>
+   <div class="map-dir-badge map-dir-w">غرب (W)</div>
    <div id="shadowMap"></div>
+  </div>
+
+  <!-- باکس قطب‌نمای زنده گوشی و ثبت جهت در فرم -->
+  <div class="compass-card-box">
+   <div class="compass-dial-wrap">
+    <div class="compass-dial">
+     <span class="compass-n-lbl">ش</span>
+     <div class="compass-needle" id="compassNeedle" style="transform:rotate(0deg)"></div>
+    </div>
+    <div class="compass-info">
+     <b id="compassHeadingText">جهت فعلی: در انتظار قطب‌نما</b>
+     <span id="compassSubText">گوشی را در حالت افقی نگه دارید یا «فعال‌سازی قطب‌نما» را بزنید</span>
+    </div>
+   </div>
+   <div class="compass-actions">
+    <button type="button" class="accent small" onclick="enableLiveCompass()">🧭 فعال‌سازی قطب‌نما</button>
+    <button type="button" class="secondary small" onclick="applyHeadingToSurvey()">ثبت جهت در فرم بازدید</button>
+   </div>
   </div>
 
   <!-- کارت سفید اطلاعات خورشیدی -->
@@ -816,7 +851,7 @@ function calcSolar(){
 }
 
 /* ========================================================= */
-/* منطق بخش سوم: ردیاب خورشید و سایه‌سنجی (Sun Shadow Tracker) */
+/* منطق بخش سوم: ردیاب خورشید، قطب‌نمای زنده و سایه‌سنجی     */
 /* ========================================================= */
 let shadowMap = null;
 let userMarker = null;
@@ -829,6 +864,92 @@ let polygonLocked = false;
 let currentLat = 35.6892;
 let currentLng = 51.3890;
 let userLocatedOnce = false;
+let currentCompassHeading = null;
+let compassActive = false;
+
+function headingToPersianDir(deg){
+ const d = ((deg % 360) + 360) % 360;
+ const dirs = [
+  { name: "شمال", select: "شمال" },
+  { name: "شمال شرقی", select: "شمال شرقی" },
+  { name: "شرق", select: "شرق" },
+  { name: "جنوب شرقی", select: "جنوب شرقی" },
+  { name: "جنوب", select: "جنوب" },
+  { name: "جنوب غربی", select: "جنوب غربی" },
+  { name: "غرب", select: "غرب" },
+  { name: "شمال غربی", select: "شمال غربی" }
+ ];
+ const idx = Math.round(d / 45) % 8;
+ return dirs[idx];
+}
+
+function updateCompassUI(heading){
+ const cleanDeg = ((heading % 360) + 360) % 360;
+ currentCompassHeading = cleanDeg;
+ const info = headingToPersianDir(cleanDeg);
+ const needle = document.getElementById("compassNeedle");
+ if(needle){
+  needle.style.transform = `rotate(${-cleanDeg}deg)`;
+ }
+ document.getElementById("compassHeadingText").textContent = `جهت فعلی: ${info.name} (${cleanDeg.toFixed(0)}°)`;
+ document.getElementById("compassSubText").textContent = `شمال جغرافیایی با عقربه قرمز روی قطب‌نما مشخص است`;
+}
+
+function handleDeviceOrientation(e){
+ let heading = null;
+ if(typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)){
+  heading = e.webkitCompassHeading;
+ } else if(e.absolute && typeof e.alpha === "number" && !isNaN(e.alpha)){
+  heading = (360 - e.alpha) % 360;
+ } else if(typeof e.alpha === "number" && !isNaN(e.alpha)){
+  heading = (360 - e.alpha) % 360;
+ }
+ if(heading !== null){
+  compassActive = true;
+  updateCompassUI(heading);
+ }
+}
+
+async function enableLiveCompass(){
+ try{
+  if(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+   const res = await DeviceOrientationEvent.requestPermission();
+   if(res !== "granted"){
+    alert("دسترسی به سنسور قطب‌نمای گوشی مجاز نشد.");
+    return;
+   }
+  }
+  window.removeEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+  window.removeEventListener("deviceorientation", handleDeviceOrientation, true);
+  window.addEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+  window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+  document.getElementById("compassSubText").textContent = "سنسور قطب‌نما فعال شد — گوشی را در دست بچرخانید";
+ }catch(err){
+  alert("امکان فعال‌سازی قطب‌نما در این مرورگر یا دستگاه فراهم نشد.");
+ }
+}
+
+function applyHeadingToSurvey(){
+ if(currentCompassHeading === null){
+  alert("ابتدا «فعال‌سازی قطب‌نما» را بزنید تا زاویه جهت دریافت شود.");
+  return;
+ }
+ const info = headingToPersianDir(currentCompassHeading);
+ const sel = document.querySelector('[data-key="orientation"]');
+ if(sel){
+  sel.value = info.select;
+  sel.dispatchEvent(new Event("change", { bubbles: true }));
+ }
+ const notes = document.querySelector('[data-key="projectNotes"]');
+ if(notes){
+  const tag = `جهت اندازه‌گیری‌شده با قطب‌نما: ${info.name} (${currentCompassHeading.toFixed(0)}°)`;
+  if(!notes.value.includes(tag)){
+   notes.value = notes.value ? `${notes.value}\n${tag}` : tag;
+   notes.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+ }
+ alert(`جهت «${info.name} (${currentCompassHeading.toFixed(0)}° )» در فرم بازدید ثبت شد.`);
+}
 
 function initShadowMap(){
  if(shadowMap) return;
@@ -1135,6 +1256,9 @@ function generatePdfReport(){
  const shLen = document.getElementById("shadowLengthLabel").textContent;
  const shCoords = userLocatedOnce ? `${currentLat.toFixed(5)} , ${currentLng.toFixed(5)}` : "تنظیم دستی / پیش‌فرض";
  const shPtsCount = shadowPoints.length > 0 ? `${shadowPoints.length} نقطه ثبت‌شده` : "نقطه‌ای ثبت نشده";
+ const compassSummary = currentCompassHeading !== null
+  ? `${headingToPersianDir(currentCompassHeading).name} (${currentCompassHeading.toFixed(0)}°)`
+  : "ثبت نشده";
 
  let loadRowsHtml = "";
  let rowIdx = 1;
@@ -1269,7 +1393,7 @@ function generatePdfReport(){
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش دوم: تعیین زاویه نصب (Tilt) و جهت استقرار (Azimuth)</div>
    <table class="rpt-kv">
-    <tr><td><b>جهت جغرافیایی استقرار پنل:</b> ${val("orientation")}</td><td><b>زاویه شیب (Tilt):</b> ${val("tilt")}</td></tr>
+    <tr><td><b>جهت جغرافیایی استقرار پنل:</b> ${val("orientation")} (قطب‌نما: ${compassSummary})</td><td><b>زاویه شیب (Tilt):</b> ${val("tilt")}</td></tr>
     <tr><td><b>هدف اصلی اجرای نیروگاه:</b> ${val("goal")}</td><td><b>زمان اوج مصرف کارفرما:</b> ${val("usageTime")} (${val("workingHours")})</td></tr>
    </table>
    <div class="rpt-sub-title">۲-۴. توجیه فنی و شرایط محل نصب</div>
@@ -1326,7 +1450,7 @@ function generatePdfReport(){
     <tbody>
      <tr><td>ظرفیت کل پنل‌ها (kWp)</td><td>${totalKwp}</td></tr>
      <tr><td>تعداد پنل‌ها</td><td>${panelCount} عدد (${panelWatt} وات)</td></tr>
-     <tr><td>زاویه Tilt / جهت Azimuth</td><td>${val("tilt")} / ${val("orientation")}</td></tr>
+     <tr><td>زاویه Tilt / جهت Azimuth</td><td>${val("tilt")} / ${val("orientation")} (${compassSummary})</td></tr>
      <tr><td>برند و مدل اینورتر</td><td>${val("inverterModel")}</td></tr>
      <tr><td>توان نامی اینورتر (kW)</td><td>${invPower}</td></tr>
      <tr><td>وضعیت و ظرفیت بانک باتری</td><td>${isOnGrid ? "بدون باتری (سیستم آن‌گرید)" : cBatKwh + " kWh (" + cBatAh + " Ah)"}</td></tr>
@@ -1334,12 +1458,12 @@ function generatePdfReport(){
     </tbody>
    </table>
 
-   <div class="rpt-sub-title">۷-۲. اطلاعات ردیاب خورشید و محاسبه سایه‌اندازی</div>
+   <div class="rpt-sub-title">۷-۲. اطلاعات ردیاب خورشید، قطب‌نما و محاسبه سایه‌اندازی</div>
    <table class="rpt-kv">
     <tr><td><b>مختصات جغرافیایی:</b> ${shCoords}</td><td><b>تاریخ و ساعت بررسی:</b> ${shDate} — ساعت ${shTime}</td></tr>
     <tr><td><b>طلوع / غروب آفتاب:</b> ${shRise} / ${shSet}</td><td><b>ظهر خورشیدی (Solar Noon):</b> ${shNoon}</td></tr>
     <tr><td><b>زاویه ارتفاع (Elevation):</b> ${shElev}</td><td><b>زاویه سمت خورشید (Azimuth):</b> ${shAzim}</td></tr>
-    <tr><td><b>ارتفاع مانع / وضعیت نقاط:</b> ${shObsH} متر (${shPtsCount})</td><td><b>طول سایه محاسبه‌شده:</b> ${shLen}</td></tr>
+    <tr><td><b>ارتفاع مانع / وضعیت نقاط:</b> ${shObsH} متر (${shPtsCount})</td><td><b>طول سایه / جهت قطب‌نما:</b> ${shLen} | ${compassSummary}</td></tr>
    </table>
 
    <div class="rpt-sub-title">۷-۳. موارد نیازمند اصلاح، ایمنی و تحلیل فنی</div>
