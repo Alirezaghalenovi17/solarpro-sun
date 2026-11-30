@@ -104,18 +104,20 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .shadow-app{background:#0f261d;color:#f3f7f5;border-radius:14px;padding:14px;border:1px solid #214a39}
 .shadow-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .shadow-title{font-size:15px;font-weight:bold;color:#fbbf24;display:flex;align-items:center;gap:6px}
-.shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:360px;background:#1a362a}
+.shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:410px;background:#1a362a}
 #shadowMap{width:100%;height:100%;z-index:1}
-.map-overlay-btns{position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}
-.map-overlay-group{display:flex;gap:8px;pointer-events:auto}
-.btn-map-clear{background:#122b21ee;color:#ffffff;border:1px solid #4c7c68;padding:8px 16px;border-radius:20px;font-weight:bold;font-size:12.5px}
-.btn-map-done{background:#49b618;color:#ffffff;padding:8px 18px;border-radius:20px;font-weight:bold;font-size:12.5px;box-shadow:0 2px 8px #00000055}
-.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044;pointer-events:auto}
+.map-overlay-btns{position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:6px;flex-wrap:wrap}
+.map-overlay-group{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
+.btn-map-clear{background:#122b21ee;color:#ffffff;border:1px solid #4c7c68;padding:7px 13px;border-radius:20px;font-weight:bold;font-size:12px}
+.btn-map-done{background:#49b618;color:#ffffff;padding:7px 14px;border-radius:20px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000055}
+.btn-map-layer{background:#1e3a8aee;color:#ffffff;border:1px solid #93c5fd;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000055}
+.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:7px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044;pointer-events:auto}
 .map-dir-badge{position:absolute;z-index:450;background:#0f261dd9;color:#fbbf24;border:1px solid #4c7c68;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:bold;pointer-events:none}
-.map-dir-n{top:54px;left:50%;transform:translateX(-50%)}
+.map-dir-n{top:56px;left:50%;transform:translateX(-50%)}
 .map-dir-s{bottom:10px;left:50%;transform:translateX(-50%)}
 .map-dir-e{top:50%;right:10px;transform:translateY(-50%)}
 .map-dir-w{top:50%;left:10px;transform:translateY(-50%)}
+.map-zoom-badge{position:absolute;bottom:10px;right:10px;z-index:450;background:#0f261dd9;color:#d5e8df;border:1px solid #4c7c68;border-radius:8px;padding:2px 8px;font-size:11px;pointer-events:none}
 .compass-card-box{background:#163529;border:1px solid #2d624c;border-radius:12px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .compass-dial-wrap{display:flex;align-items:center;gap:12px}
 .compass-dial{width:68px;height:68px;border-radius:50%;background:#0f261d;border:2.5px solid #fbbf24;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 10px #00000055}
@@ -159,7 +161,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
  .toolbar button{flex:1}
  .full{grid-column:auto}
  section{padding:12px}
- .shadow-map-wrap{height:300px}
+ .shadow-map-wrap{height:350px}
 }
 
 @media print{
@@ -622,7 +624,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 <div id="tab-shadow" style="display:none">
 <section>
  <h2>ردیاب موقعیت خورشید، جهت‌یابی و شبیه‌ساز سایه‌اندازی</h2>
- <div class="note">برای بررسی سایه موانع (دیوار، ساختمان مجاور، دودکش یا درخت) روی محل نصب پنل‌ها، ابتدا دسترسی موقعیت (GPS) را روشن کنید، سپس روی نقشه نقاط مانع را علامت بزنید و با اسلایدر زمان، جهت و طول سایه را در طول روز بررسی کنید.</div>
+ <div class="note">با زدن «📍 موقعیت من» محل دقیق شما شناسایی می‌شود؛ همچنین می‌توانید <b>نشانگر آبی روی نقشه را بکشید</b> و دقیقاً روی سقف ساختمان خود بگذارید، یا با دکمه تغییر نقشه بین نمای ماهواره‌ای با اسم خیابان‌ها و نمای خیابانی جابه‌جا شوید.</div>
 
  <div id="gpsBanner" class="gps-banner">
   <span id="gpsBannerText">📍 برای تشخیص خودکار محل پروژه، لطفاً موقعیت مکانی (Location / GPS) گوشی را روشن کنید و دسترسی را مجاز نمایید.</span>
@@ -635,12 +637,13 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
    <div style="font-size:12px;color:#b8d0c5" id="coordDisplay">مختصات: در انتظار دریافت موقعیت...</div>
   </div>
 
-  <!-- نقشه ماهواره‌ای با نشانگر جهت‌های اصلی و دکمه‌های روی نقشه -->
+  <!-- نقشه با زوم بالا تا سطح ۲۲ + تعویض لایه نقشه + پین قابل جابه‌جایی -->
   <div class="shadow-map-wrap">
    <div class="map-overlay-btns">
     <div class="map-overlay-group">
      <button type="button" class="btn-map-clear" onclick="clearShadowPoints()">پاک کردن</button>
      <button type="button" class="btn-map-done" onclick="finishShadowPolygon()">تأیید نقاط</button>
+     <button type="button" class="btn-map-layer" id="btnSwitchMapLayer" onclick="switchMapLayer()">🗺️ نقشه: ترکیبی زوم بالا</button>
     </div>
     <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)" title="موقعیت من">📍 موقعیت من</button>
    </div>
@@ -648,6 +651,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
    <div class="map-dir-badge map-dir-e">شرق (E)</div>
    <div class="map-dir-badge map-dir-s">جنوب (S)</div>
    <div class="map-dir-badge map-dir-w">غرب (W)</div>
+   <div class="map-zoom-badge" id="mapZoomBadge">بزرگ‌نمایی: 19x</div>
    <div id="shadowMap"></div>
   </div>
 
@@ -855,17 +859,55 @@ function calcSolar(){
 /* ========================================================= */
 let shadowMap = null;
 let userMarker = null;
+let accuracyCircle = null;
+let activeTileLayer = null;
+let currentLayerIdx = 0;
 let shadowPoints = [];
 let obstacleMarkers = [];
 let obstaclePolygon = null;
 let sunRayLine = null;
 let shadowConePoly = null;
 let polygonLocked = false;
-let currentLat = 35.6892;
-let currentLng = 51.3890;
+let currentLat = 36.2126;
+let currentLng = 57.6819;
+let currentAccuracyM = null;
 let userLocatedOnce = false;
 let currentCompassHeading = null;
 let compassActive = false;
+
+const mapLayersConfig = [
+ {
+  label: "🗺️ نقشه: ترکیبی زوم بالا",
+  url: "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+  maxNativeZoom: 20,
+  maxZoom: 22
+ },
+ {
+  label: "🗺️ نقشه: خیابانی و کوچه‌ها",
+  url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  maxNativeZoom: 19,
+  maxZoom: 22
+ },
+ {
+  label: "🗺️ نقشه: ماهواره‌ای Esri",
+  url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  maxNativeZoom: 18,
+  maxZoom: 22
+ }
+];
+
+function switchMapLayer(){
+ if(!shadowMap) return;
+ currentLayerIdx = (currentLayerIdx + 1) % mapLayersConfig.length;
+ const cfg = mapLayersConfig[currentLayerIdx];
+ if(activeTileLayer) shadowMap.removeLayer(activeTileLayer);
+ activeTileLayer = L.tileLayer(cfg.url, {
+  maxNativeZoom: cfg.maxNativeZoom,
+  maxZoom: cfg.maxZoom,
+  attribution: ""
+ }).addTo(shadowMap);
+ document.getElementById("btnSwitchMapLayer").textContent = cfg.label;
+}
 
 function headingToPersianDir(deg){
  const d = ((deg % 360) + 360) % 360;
@@ -958,24 +1000,33 @@ function initShadowMap(){
   dateInput.value = new Date().toISOString().split("T")[0];
  }
 
- shadowMap = L.map("shadowMap", { zoomControl: true }).setView([currentLat, currentLng], 18);
+ shadowMap = L.map("shadowMap", { zoomControl: true, maxZoom: 22 }).setView([currentLat, currentLng], 19);
 
- L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 20,
-  attribution: "تصاویر ماهواره‌ای"
+ const cfg = mapLayersConfig[0];
+ activeTileLayer = L.tileLayer(cfg.url, {
+  maxNativeZoom: cfg.maxNativeZoom,
+  maxZoom: cfg.maxZoom,
+  attribution: ""
  }).addTo(shadowMap);
 
- userMarker = L.circleMarker([currentLat, currentLng], {
-  radius: 8,
-  fillColor: "#2563eb",
-  color: "#ffffff",
-  weight: 3,
-  opacity: 1,
-  fillOpacity: 1
- }).addTo(shadowMap).bindPopup("موقعیت محل نصب / شما");
+ userMarker = L.marker([currentLat, currentLng], {
+  draggable: true,
+  title: "برای تنظیم دقیق محل نصب، این نشانگر را بکشید"
+ }).addTo(shadowMap).bindPopup("<b>محل نصب / موقعیت شما</b><br>برای تنظیم دقیق، این پین را بکشید و رها کنید.");
+
+ userMarker.on("dragend", function(ev){
+  const pos = ev.target.getLatLng();
+  currentAccuracyM = null;
+  setLocationCoords(pos.lat, pos.lng, false);
+ });
+
+ shadowMap.on("zoomend", function(){
+  document.getElementById("mapZoomBadge").textContent = `بزرگ‌نمایی: ${shadowMap.getZoom()}x`;
+ });
 
  shadowMap.on("click", function(e){
   if(polygonLocked){
+   currentAccuracyM = null;
    setLocationCoords(e.latlng.lat, e.latlng.lng, false);
    return;
   }
@@ -991,43 +1042,57 @@ function requestUserLocation(showAlertOnFail){
 
  if(!("geolocation" in navigator)){
   banner.style.display = "flex";
-  bannerTxt.textContent = "مرورگر شما از موقعیت‌یاب خودکار پشتیبانی نمی‌کند. می‌توانید روی نقشه نقطه موردنظر را لمس کنید.";
+  bannerTxt.textContent = "مرورگر شما از موقعیت‌یاب خودکار پشتیبانی نمی‌کند. می‌توانید نشانگر آبی روی نقشه را بکشید و روی محل خودتان بگذارید.";
   return;
  }
 
  banner.style.display = "flex";
- bannerTxt.textContent = "⏳ در حال دریافت موقعیت مکانی (GPS)... در صورت خاموش بودن، لطفاً Location گوشی را روشن کنید.";
+ bannerTxt.textContent = "⏳ در حال دریافت موقعیت دقیق GPS... در صورت خاموش بودن، Location گوشی را روشن کنید.";
 
  navigator.geolocation.getCurrentPosition(
   (pos) => {
    userLocatedOnce = true;
+   currentAccuracyM = Math.round(pos.coords.accuracy || 0);
    banner.style.display = "none";
    setLocationCoords(pos.coords.latitude, pos.coords.longitude, true);
   },
   (err) => {
    banner.style.display = "flex";
    if(err.code === 1){
-    bannerTxt.textContent = "⚠️ دسترسی به موقعیت مکانی مجاز نشد. لطفاً دسترسی Location مرورگر را Allow کنید یا روی نقشه لمس کنید.";
+    bannerTxt.textContent = "⚠️ دسترسی به موقعیت مکانی مجاز نشد. دسترسی Location مرورگر را Allow کنید یا نشانگر آبی روی نقشه را دستی بکشید.";
    } else {
-    bannerTxt.textContent = "📍 GPS گوشی خاموش است یا سیگنال دریافت نشد. لطفاً Location گوشی را روشن کرده و «تلاش مجدد GPS» را بزنید.";
+    bannerTxt.textContent = "📍 GPS گوشی خاموش است یا سیگنال دریافت نشد. Location گوشی را روشن کنید یا نشانگر آبی را روی نقشه جابه‌جا کنید.";
    }
    if(showAlertOnFail){
     alert("لطفاً موقعیت مکانی (GPS / Location) گوشی را روشن کنید و اجازه دسترسی به مرورگر بدهید.");
    }
   },
-  { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
  );
 }
 
 function setLocationCoords(lat, lng, centerMap){
  currentLat = lat;
  currentLng = lng;
- document.getElementById("coordDisplay").textContent = `مختصات: ${lat.toFixed(5)} , ${lng.toFixed(5)}`;
+ const accTxt = currentAccuracyM ? ` (دقت GPS: ±${currentAccuracyM} متر)` : " (تنظیم دستی روی نقشه)";
+ document.getElementById("coordDisplay").textContent = `مختصات: ${lat.toFixed(6)} , ${lng.toFixed(6)}${accTxt}`;
  if(userMarker){
   userMarker.setLatLng([lat, lng]);
  }
- if(shadowMap && centerMap){
-  shadowMap.setView([lat, lng], 19);
+ if(shadowMap){
+  if(accuracyCircle){ shadowMap.removeLayer(accuracyCircle); accuracyCircle = null; }
+  if(currentAccuracyM && currentAccuracyM < 300){
+   accuracyCircle = L.circle([lat, lng], {
+    radius: currentAccuracyM,
+    color: "#3b82f6",
+    weight: 1,
+    fillColor: "#3b82f6",
+    fillOpacity: 0.14
+   }).addTo(shadowMap);
+  }
+  if(centerMap){
+   shadowMap.setView([lat, lng], 20);
+  }
  }
  updateSolarSimulation();
 }
@@ -1254,7 +1319,7 @@ function generatePdfReport(){
  const shAzim = document.getElementById("sunAzimVal").textContent;
  const shObsH = document.getElementById("obstacleHeight").value || "0";
  const shLen = document.getElementById("shadowLengthLabel").textContent;
- const shCoords = userLocatedOnce ? `${currentLat.toFixed(5)} , ${currentLng.toFixed(5)}` : "تنظیم دستی / پیش‌فرض";
+ const shCoords = `${currentLat.toFixed(6)} , ${currentLng.toFixed(6)}`;
  const shPtsCount = shadowPoints.length > 0 ? `${shadowPoints.length} نقطه ثبت‌شده` : "نقطه‌ای ثبت نشده";
  const compassSummary = currentCompassHeading !== null
   ? `${headingToPersianDir(currentCompassHeading).name} (${currentCompassHeading.toFixed(0)}°)`
