@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solarpro-alirezaghn-sun-v3';
+const CACHE_NAME = 'solarpro-alirezaghn-sun-v4';
 const ASSETS = [
   './',
   './index.html',
