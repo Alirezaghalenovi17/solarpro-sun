@@ -46,9 +46,39 @@ button.accent{background:var(--accent);color:white;font-weight:bold}
 button.danger{background:#9b3939}
 button.small{padding:5px 9px;font-size:12px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px #0000000c;align-items:center}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tab-btn{flex:1;min-width:150px;padding:12px 10px;font-size:13.5px;font-weight:bold;background:white;color:var(--main);border:2px solid var(--line);border-radius:10px}
-.tab-btn.active{background:var(--main);color:white;border-color:var(--main)}
+.tabs{
+ display:flex;
+ gap:10px;
+ margin-bottom:16px;
+ flex-wrap:wrap;
+ background:#e6f0eb;
+ border:1.5px solid #9ec2b0;
+ border-radius:14px;
+ padding:10px;
+ box-shadow:0 3px 10px #174b3b12;
+}
+.tab-btn{
+ flex:1;
+ min-width:150px;
+ padding:12px 10px;
+ font-size:13.5px;
+ font-weight:bold;
+ background:#ffffff;
+ color:#174b3b;
+ border:2px solid #88b39e;
+ border-radius:10px;
+ transition:all .2s ease;
+}
+.tab-btn:hover{
+ border-color:#d97706;
+ background:#fffaf0;
+}
+.tab-btn.active{
+ background:#d97706;
+ color:#ffffff;
+ border-color:#b45309;
+ box-shadow:0 3px 8px #d9770644;
+}
 .status{font-size:12px;color:#315b49;margin-right:auto;align-self:center}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px;margin-top:10px}
 .photo{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;background:#fafdfb}
@@ -1094,7 +1124,6 @@ function generatePdfReport(){
  const totalKwp = ((panelWatt * panelCount)/1000).toFixed(2);
  const invPower = f.inverterPower || cInvKw;
 
- // داده‌های سربرگ سوم (سایه‌سنجی بدون نقشه زنده)
  const shDate = document.getElementById("shadowDate").value || "-";
  const shTime = document.getElementById("sliderTimeLabel").textContent;
  const shRise = document.getElementById("sunRiseVal").textContent;
