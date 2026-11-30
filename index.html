@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solarpro(alirezaghn)sun | فرم جامع بازدید پروژه خورشیدی و ماشین‌حساب</title>
+<title>Solarpro(alirezaghn)sun | فرم جامع بازدید پروژه خورشیدی، ماشین‌حساب و سایه‌سنجی</title>
 <meta name="theme-color" content="#174b3b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,6 +11,8 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{--main:#174b3b;--light:#edf5f1;--line:#d8e2dc;--text:#202a25;--accent:#d97706}
 *{box-sizing:border-box}
@@ -28,6 +30,7 @@ h3{font-size:14px;margin:16px 0 8px;color:#315b49}
 .field{min-width:0}
 label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
 input,select,textarea{width:100%;padding:10px;border:1px solid #cbd7cf;border-radius:8px;font:inherit;font-size:13px;background:white;color:var(--text)}
+input:disabled,select:disabled{background:#e9eeeb;color:#839189;cursor:not-allowed}
 textarea{min-height:75px;resize:vertical}
 input[type=checkbox],input[type=radio]{width:auto}
 .checks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}
@@ -42,16 +45,16 @@ button.secondary{background:#e8efeb;color:#244b3b;border:1px solid var(--line)}
 button.accent{background:var(--accent);color:white;font-weight:bold}
 button.danger{background:#9b3939}
 button.small{padding:5px 9px;font-size:12px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0000000c;align-items:center}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab-btn{flex:1;padding:12px;font-size:14px;font-weight:bold;background:white;color:var(--main);border:2px solid var(--line);border-radius:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px #0000000c;align-items:center}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab-btn{flex:1;min-width:150px;padding:12px 10px;font-size:13.5px;font-weight:bold;background:white;color:var(--main);border:2px solid var(--line);border-radius:10px}
 .tab-btn.active{background:var(--main);color:white;border-color:var(--main)}
 .status{font-size:12px;color:#315b49;margin-right:auto;align-self:center}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin-top:10px}
-.photo{border:1px solid var(--line);border-radius:8px;padding:6px;font-size:11px}
-.photo img{width:100%;height:105px;object-fit:cover;border-radius:5px}
-.photo button{margin-top:5px}
-.photo-box{margin-top:12px;padding:10px;border:1px dashed #aebfb4;border-radius:9px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px;margin-top:10px}
+.photo{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;background:#fafdfb}
+.photo img{width:100%;height:175px;object-fit:cover;border-radius:7px}
+.photo button{margin-top:7px}
+.photo-box{margin-top:12px;padding:12px;border:1px dashed #aebfb4;border-radius:9px}
 .photo-box input{border:0;padding:5px}
 footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 
@@ -64,16 +67,56 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 .res-box.hi{background:var(--main);color:white;border-color:var(--main)}
 .res-box.hi .t,.res-box.hi .u{color:#d5e8df}
 .res-box.hi .v{color:#fbbf24}
+.res-box.disabled-box{opacity:0.55;background:#f1f4f2}
+.bat-settings-wrap.disabled-wrap{opacity:0.55;pointer-events:none}
+
+/* استایل بخش ردیاب خورشید و سایه‌سنجی */
+.shadow-app{background:#0f261d;color:#f3f7f5;border-radius:14px;padding:14px;border:1px solid #214a39}
+.shadow-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.shadow-title{font-size:15px;font-weight:bold;color:#fbbf24;display:flex;align-items:center;gap:6px}
+.shadow-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #295945;height:360px;background:#1a362a}
+#shadowMap{width:100%;height:100%;z-index:1}
+.map-overlay-btns{position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}
+.map-overlay-group{display:flex;gap:8px;pointer-events:auto}
+.btn-map-clear{background:#122b21ee;color:#ffffff;border:1px solid #4c7c68;padding:8px 16px;border-radius:20px;font-weight:bold;font-size:12.5px}
+.btn-map-done{background:#49b618;color:#ffffff;padding:8px 18px;border-radius:20px;font-weight:bold;font-size:12.5px;box-shadow:0 2px 8px #00000055}
+.btn-map-loc{background:#ffffff;color:#174b3b;border:1px solid #cbd7cf;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px;box-shadow:0 2px 8px #00000044}
+.gps-banner{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:9px;padding:9px 12px;font-size:12.5px;margin-bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.solar-card-white{background:#ffffff;color:#1c2621;border-radius:14px;padding:14px;margin-top:12px}
+.solar-sun-row{display:flex;justify-content:space-between;align-items:center;text-align:center;border-bottom:1px solid #e5ece8;padding-bottom:10px;margin-bottom:12px}
+.solar-sun-item .lbl{font-size:12px;color:#5a6b62}
+.solar-sun-item .val{font-size:18px;font-weight:bold;color:#143d30}
+.solar-sun-center .main-lbl{font-size:15px;font-weight:bold;color:#d97706}
+.solar-sun-center .sub-lbl{font-size:12px;color:#b45309}
+.solar-angles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.angle-dark-box{background:#0f261d;color:#ffffff;border-radius:12px;padding:12px;text-align:center}
+.angle-dark-box .a-lbl{font-size:12px;color:#b8d0c5}
+.angle-dark-box .a-val{font-size:21px;font-weight:bold;color:#ffffff;margin-top:2px;direction:ltr}
+.noon-pill{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;font-weight:bold;text-align:center}
+.noon-pill .n-left{background:#49b618;color:#ffffff;padding:10px;font-size:13.5px}
+.noon-pill .n-right{background:#0f261d;color:#ffffff;padding:10px;font-size:16px}
+.slider-card-white{background:#ffffff;color:#1c2621;border-radius:14px;padding:14px;margin-top:10px}
+.slider-top-info{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px;margin-bottom:10px}
+.slider-top-info span b{color:#d97706;font-size:16px}
+.sun-range{-webkit-appearance:none;width:100%;height:14px;border-radius:10px;background:linear-gradient(90deg,#2b2338 0%,#d97706 30%,#fbbf24 50%,#d97706 70%,#2b2338 100%);outline:none;margin:6px 0}
+.sun-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#ffffff;border:3px solid #d97706;cursor:pointer;box-shadow:0 2px 6px #00000055}
+.slider-ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#5b6a61;margin-top:4px}
+.shadow-controls-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;background:#163529;padding:12px;border-radius:12px}
+.shadow-controls-grid label{color:#d5e8df;font-size:12px}
+.shadow-controls-grid input{background:#0f261d;color:#ffffff;border-color:#356953}
 
 /* قالب گزارش خروجی PDF (مخفی در حالت عادی، نمایان فقط در پرینت/PDF) */
 #pdf-report-template{display:none}
 
 @media(max-width:650px){
- .grid,.grid-3,.calc-results{grid-template-columns:1fr}
+ .grid,.grid-3,.calc-results,.shadow-controls-grid{grid-template-columns:1fr}
+ .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo img{height:150px}
  .toolbar{position:static}
  .toolbar button{flex:1}
  .full{grid-column:auto}
  section{padding:12px}
+ .shadow-map-wrap{height:300px}
 }
 
 @media print{
@@ -107,9 +150,9 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
  .rpt-formula{font-family:Consolas,monospace;direction:ltr;text-align:left;background:#f2f6f4!important;border:1px dashed #6b907f;border-left:4px solid #174b3b;padding:5px 9px;font-size:8.8pt;margin:5px 0 8px;color:#15362b;border-radius:4px}
  .rpt-box{border:1px solid #b4c7bd;border-right:3px solid #174b3b;padding:7px 10px;border-radius:5px;background:#fcfefd!important;font-size:9.2pt;white-space:pre-wrap;margin-bottom:8px}
  .rpt-verdict{background:#ecfdf5!important;border:1.5px solid #10b981;color:#065f46;padding:7px 10px;border-radius:6px;font-size:9.5pt;font-weight:bold;margin-bottom:8px}
- .rpt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
- .rpt-photo-item{border:1px solid #b4c7bd;border-radius:5px;padding:5px;text-align:center;font-size:8.2pt;background:#f9fcfa!important;break-inside:avoid}
- .rpt-photo-item img{width:100%;height:105px;object-fit:contain;background:#fff;border-radius:3px}
+ .rpt-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+ .rpt-photo-item{border:1px solid #b4c7bd;border-radius:6px;padding:7px;text-align:center;font-size:8.8pt;background:#f9fcfa!important;break-inside:avoid}
+ .rpt-photo-item img{width:100%;height:175px;object-fit:contain;background:#fff;border-radius:4px}
  .rpt-signs{width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid}
  .rpt-signs th{background:#174b3b!important;color:#fff!important;border:1px solid #174b3b;padding:6px;font-size:9pt;text-align:center;width:33.3%}
  .rpt-signs td{border:1px solid #9eb5aa;padding:10px;text-align:center;width:33.3%;height:68px;vertical-align:top;font-size:9pt;background:#fcfefd!important}
@@ -120,8 +163,8 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 <body>
 
 <header>
- <h1>فرم جامع بازدید پروژه خورشیدی و ماشین‌حساب</h1>
- <p>برداشت اطلاعات فنی و اجرایی محل + محاسبه سیستم خورشیدی و تولید گزارش فنی PDF</p>
+ <h1>فرم جامع بازدید پروژه خورشیدی، ماشین‌حساب و سایه‌سنجی</h1>
+ <p>برداشت اطلاعات فنی محل + محاسبه سیستم آن‌گرید/آف‌گرید + تحلیل مسیر خورشید و سایه‌اندازی</p>
 </header>
 
 <main>
@@ -136,14 +179,15 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
  <span class="status" id="saveStatus">ذخیره خودکار فعال است</span>
 </div>
 
-<!-- تب جابه‌جایی بین دو بخش اصلی -->
+<!-- تب جابه‌جایی بین سه بخش اصلی -->
 <div class="tabs no-print">
  <button type="button" class="tab-btn active" id="tab-survey-btn" onclick="showTab('survey')">۱. فرم جامع بازدید پروژه</button>
  <button type="button" class="tab-btn" id="tab-calc-btn" onclick="showTab('calc')">۲. ماشین‌حساب خورشیدی</button>
+ <button type="button" class="tab-btn" id="tab-shadow-btn" onclick="showTab('shadow')">۳. ردیاب خورشید و سایه‌سنجی</button>
 </div>
 
 <!-- ========================================================= -->
-<!-- بخش اول: فرم جامع بازدید پروژه (دقیقاً فایل خودت)         -->
+<!-- بخش اول: فرم جامع بازدید پروژه                            -->
 <!-- ========================================================= -->
 <div id="tab-survey">
 <form id="survey">
@@ -412,12 +456,27 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 </div>
 
 <!-- ========================================================= -->
-<!-- بخش دوم: ماشین حساب خورشیدی (مطابق pvsystem.ir)          -->
+<!-- بخش دوم: ماشین حساب خورشیدی (اصلاح‌شده برای آن‌گرید)       -->
 <!-- ========================================================= -->
 <div id="tab-calc" style="display:none">
 <section>
- <h2>ماشین‌حساب جامع سیستم خورشیدی و باتری</h2>
- <div class="note">تعداد و ساعت کارکرد وسایل برقی را وارد کنید تا توان اینورتر، تعداد پنل و ظرفیت باتری محاسبه شود.</div>
+ <h2>ماشین‌حساب جامع سیستم خورشیدی (آن‌گرید / هیبریدی / آف‌گرید)</h2>
+ <div class="note">ابتدا نوع سیستم (با باتری یا بدون باتری/آن‌گرید) را مشخص کنید، سپس مصرف‌کننده‌ها را وارد نمایید.</div>
+
+ <div class="grid" style="margin-bottom:14px">
+  <div class="field">
+   <label>نوع سیستم خورشیدی (وضعیت باتری)</label>
+   <select id="cSystemMode" onchange="toggleBatteryMode();calcSolar()">
+    <option value="ongrid">آن‌گرید / متصل به شبکه (بدون باتری)</option>
+    <option value="hybrid">هیبریدی / ترکیبی (دارای باتری پشتیبان)</option>
+    <option value="offgrid">آف‌گرید / مستقل از شبکه (دارای باتری)</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>توان نامی هر پنل مبنای محاسبه (وات)</label>
+   <input type="number" id="cPanelWatt" value="620" min="50" step="any" oninput="calcSolar()">
+  </div>
+ </div>
 
  <table id="calcTable">
   <thead>
@@ -445,31 +504,33 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
   <button type="button" class="danger" onclick="clearCalc()">پاک کردن مقادیر</button>
  </div>
 
- <h3>تنظیمات بانک باتری (ذخیره‌ساز انرژی)</h3>
- <div class="grid-3">
-  <div class="field">
-   <label>نوع باتری</label>
-   <select id="cBatType" onchange="calcSolar()">
-    <option value="0.8">لیتیوم (LiFePO4 - عمق دشارژ ۸۰٪)</option>
-    <option value="0.5">ژل / اسیدی (Gel/AGM - عمق دشارژ ۵۰٪)</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>ولتاژ سیستم باتری</label>
-   <select id="cSysVolt" onchange="calcSolar()">
-    <option value="48">۴۸ ولت (سیستم‌های ۴ کیلووات به بالا)</option>
-    <option value="24">۲۴ ولت (سیستم‌های ۲ تا ۳ کیلووات)</option>
-    <option value="12">۱۲ ولت (سیستم‌های کوچک تا ۱ کیلووات)</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>میزان ذخیره و پشتیبانی</label>
-   <select id="cBackupDays" onchange="calcSolar()">
-    <option value="0.5">پشتیبانی قطعی برق / شب (۵۰٪ مصرف روز)</option>
-    <option value="1">یک شبانه‌روز کامل (۱۰۰٪ مصرف روز)</option>
-    <option value="1.5">۱.۵ شبانه‌روز (اطمینان هوای ابری)</option>
-    <option value="2">۲ شبانه‌روز کامل (آفگرید مستقل)</option>
-   </select>
+ <div id="batSettingsBox" class="bat-settings-wrap">
+  <h3>تنظیمات بانک باتری <span id="batModeBadge" style="font-size:12px;color:#b45309;font-weight:normal">(در حالت آن‌گرید غیرفعال است)</span></h3>
+  <div class="grid-3">
+   <div class="field">
+    <label>نوع باتری</label>
+    <select id="cBatType" onchange="calcSolar()">
+     <option value="0.8">لیتیوم (LiFePO4 - عمق دشارژ ۸۰٪)</option>
+     <option value="0.5">ژل / اسیدی (Gel/AGM - عمق دشارژ ۵۰٪)</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>ولتاژ سیستم باتری</label>
+    <select id="cSysVolt" onchange="calcSolar()">
+     <option value="48">۴۸ ولت (سیستم‌های ۴ کیلووات به بالا)</option>
+     <option value="24">۲۴ ولت (سیستم‌های ۲ تا ۳ کیلووات)</option>
+     <option value="12">۱۲ ولت (سیستم‌های کوچک تا ۱ کیلووات)</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>میزان ذخیره و پشتیبانی</label>
+    <select id="cBackupDays" onchange="calcSolar()">
+     <option value="0.5">پشتیبانی قطعی برق / شب (۵۰٪ مصرف روز)</option>
+     <option value="1">یک شبانه‌روز کامل (۱۰۰٪ مصرف روز)</option>
+     <option value="1.5">۱.۵ شبانه‌روز (اطمینان هوای ابری)</option>
+     <option value="2">۲ شبانه‌روز کامل (آفگرید مستقل)</option>
+    </select>
+   </div>
   </div>
  </div>
 
@@ -492,22 +553,121 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
   <div class="res-box hi">
    <div class="t">تعداد پنل تقریبی</div>
    <div class="v" id="outPanels">0</div>
-   <div class="u">عدد پنل ۶۲۰ وات</div>
+   <div class="u">عدد پنل <span id="outPanelWattLbl">620</span> وات</div>
   </div>
-  <div class="res-box">
+  <div class="res-box" id="boxBatKwh">
    <div class="t">ظرفیت باتری مورد نیاز</div>
-   <div class="v" id="outBatKwh">0</div>
-   <div class="u">کیلووات‌ساعت (kWh اسمی)</div>
+   <div class="v" id="outBatKwh">بدون باتری</div>
+   <div class="u" id="outBatKwhUnit">سیستم آن‌گرید (متصل به شبکه)</div>
   </div>
-  <div class="res-box">
+  <div class="res-box" id="boxBatAh">
    <div class="t">ظرفیت معادل به آمپرساعت</div>
-   <div class="v" id="outBatAh">0</div>
-   <div class="u">آمپرساعت (در ولتاژ <span id="outVoltLbl">48</span> ولت)</div>
+   <div class="v" id="outBatAh">-</div>
+   <div class="u" id="outBatAhUnit">نیاز به باتری ندارد</div>
   </div>
  </div>
 
  <div class="note">
-  <b>مبنای محاسبه مهندسی:</b> توان اینورتر با ضریب اطمینان ۲۵٪، تعداد پنل با ۴.۵ ساعت تابش مؤثر و بازده ۸۰٪، و ظرفیت باتری با احتساب عمق دشارژ مجاز (۸۰٪ لیتیوم / ۵۰٪ ژل) و راندمان ۹۰٪ مبدل محاسبه شده است.
+  <b>مبنای محاسبه مهندسی:</b> توان اینورتر با ضریب اطمینان ۲۵٪ و تعداد پنل با ۴.۵ ساعت تابش مؤثر و بازده ۸۰٪ محاسبه می‌شود. در حالت <b>آن‌گرید (On-Grid)</b> بانک باتری از مدار محاسبات و گزارش فنی خارج می‌گردد.
+ </div>
+</section>
+</div>
+
+<!-- ========================================================= -->
+<!-- بخش سوم: ردیاب خورشید و سایه‌سنجی (تمام فارسی)             -->
+<!-- ========================================================= -->
+<div id="tab-shadow" style="display:none">
+<section>
+ <h2>ردیاب موقعیت خورشید و شبیه‌ساز سایه‌اندازی</h2>
+ <div class="note">برای بررسی سایه موانع (دیوار، ساختمان مجاور، دودکش یا درخت) روی محل نصب پنل‌ها، ابتدا دسترسی موقعیت (GPS) را روشن کنید، سپس روی نقشه نقاط مانع را علامت بزنید و با اسلایدر زمان، جهت و طول سایه را در طول روز بررسی کنید.</div>
+
+ <div id="gpsBanner" class="gps-banner">
+  <span id="gpsBannerText">📍 برای تشخیص خودکار محل پروژه، لطفاً موقعیت مکانی (Location / GPS) گوشی را روشن کنید و دسترسی را مجاز نمایید.</span>
+  <button type="button" class="small accent" onclick="requestUserLocation(true)">تلاش مجدد GPS</button>
+ </div>
+
+ <div class="shadow-app">
+  <div class="shadow-top-bar">
+   <div class="shadow-title">☀️ ردیاب سایه خورشید (Sun Shadow Tracker)</div>
+   <div style="font-size:12px;color:#b8d0c5" id="coordDisplay">مختصات: در انتظار دریافت موقعیت...</div>
+  </div>
+
+  <!-- نقشه ماهواره‌ای با دکمه‌های روی نقشه -->
+  <div class="shadow-map-wrap">
+   <div class="map-overlay-btns">
+    <div class="map-overlay-group">
+     <button type="button" class="btn-map-clear" onclick="clearShadowPoints()">پاک کردن</button>
+     <button type="button" class="btn-map-done" onclick="finishShadowPolygon()">تأیید نقاط</button>
+    </div>
+    <button type="button" class="btn-map-loc" onclick="requestUserLocation(true)" title="موقعیت من">📍 موقعیت من</button>
+   </div>
+   <div id="shadowMap"></div>
+  </div>
+
+  <!-- کارت سفید اطلاعات خورشیدی -->
+  <div class="solar-card-white">
+   <div class="solar-sun-row">
+    <div class="solar-sun-item">
+     <div class="lbl">طلوع آفتاب</div>
+     <div class="val" id="sunRiseVal">--:--</div>
+    </div>
+    <div class="solar-sun-center">
+     <div class="main-lbl">موقعیت خورشید</div>
+     <div class="sub-lbl">جزئیات زاویه و تابش</div>
+    </div>
+    <div class="solar-sun-item">
+     <div class="lbl">غروب آفتاب</div>
+     <div class="val" id="sunSetVal">--:--</div>
+    </div>
+   </div>
+
+   <div class="solar-angles-grid">
+    <div class="angle-dark-box">
+     <div class="a-lbl">زاویه ارتفاع (Elevation)</div>
+     <div class="a-val" id="sunElevVal">0.0°</div>
+    </div>
+    <div class="angle-dark-box">
+     <div class="a-lbl">زاویه سمت (Azimuth)</div>
+     <div class="a-val" id="sunAzimVal">0.0°</div>
+    </div>
+   </div>
+
+   <div class="noon-pill">
+    <div class="n-left">ظهر خورشیدی (Solar Noon)</div>
+    <div class="n-right" id="sunNoonVal">--:--</div>
+   </div>
+  </div>
+
+  <!-- کارت سفید اسلایدر زمان و طول سایه -->
+  <div class="slider-card-white">
+   <div class="slider-top-info">
+    <span>ساعت بررسی: <b id="sliderTimeLabel">12:00</b></span>
+    <span>طول سایه: <b id="shadowLengthLabel">0.0 متر</b></span>
+   </div>
+   <input type="range" id="sunTimeSlider" class="sun-range" min="300" max="1260" step="5" value="720" oninput="updateSolarSimulation()">
+   <div class="slider-ticks">
+    <span>طلوع</span>
+    <span>ظهر خورشیدی</span>
+    <span>غروب</span>
+   </div>
+  </div>
+
+  <!-- تنظیمات ارتفاع مانع و تاریخ بررسی -->
+  <div class="shadow-controls-grid">
+   <div class="field">
+    <label>ارتفاع مانع ایجادکننده سایه (متر)</label>
+    <input type="number" id="obstacleHeight" value="2.5" min="0" step="0.1" oninput="updateSolarSimulation()">
+   </div>
+   <div class="field">
+    <label>تاریخ بررسی (برای زاویه تابش فصل)</label>
+    <input type="date" id="shadowDate" onchange="updateSolarSimulation()">
+   </div>
+   <div class="field">
+    <label>وضعیت ترسیم روی نقشه</label>
+    <input type="text" id="polyStatus" value="روی نقشه بزنید تا نقاط مانع ثبت شود" readonly>
+   </div>
+  </div>
+
  </div>
 </section>
 </div>
@@ -516,7 +676,7 @@ footer{text-align:center;color:#69756e;font-size:11px;padding:12px}
 </main>
 
 <!-- ========================================================= -->
-<!-- قالب خروجی PDF (دقیقاً مطابق نمونه گزارش فنی ۷ بخشی)     -->
+<!-- قالب خروجی PDF (گزارش فنی ۷ بخشی + اطلاعات سایه‌سنجی)    -->
 <!-- ========================================================= -->
 <div id="pdf-report-template"></div>
 
@@ -530,11 +690,41 @@ let saveTimer=null;
 function showTab(name){
  document.getElementById("tab-survey").style.display = name==="survey" ? "block" : "none";
  document.getElementById("tab-calc").style.display = name==="calc" ? "block" : "none";
+ document.getElementById("tab-shadow").style.display = name==="shadow" ? "block" : "none";
  document.getElementById("tab-survey-btn").classList.toggle("active", name==="survey");
  document.getElementById("tab-calc-btn").classList.toggle("active", name==="calc");
+ document.getElementById("tab-shadow-btn").classList.toggle("active", name==="shadow");
+
+ if(name==="shadow"){
+  initShadowMap();
+  setTimeout(()=>{ if(shadowMap) shadowMap.invalidateSize(); }, 150);
+  if(!userLocatedOnce){
+   requestUserLocation(false);
+  }
+ }
 }
 
-/* منطق ماشین حساب خورشیدی (pvsystem.ir) */
+/* ========================================================= */
+/* منطق ماشین حساب خورشیدی (با پشتیبانی کامل آن‌گرید)         */
+/* ========================================================= */
+function toggleBatteryMode(){
+ const mode = document.getElementById("cSystemMode").value;
+ const isOnGrid = (mode === "ongrid");
+ const wrap = document.getElementById("batSettingsBox");
+ const badge = document.getElementById("batModeBadge");
+ const cBatType = document.getElementById("cBatType");
+ const cSysVolt = document.getElementById("cSysVolt");
+ const cBackupDays = document.getElementById("cBackupDays");
+
+ cBatType.disabled = isOnGrid;
+ cSysVolt.disabled = isOnGrid;
+ cBackupDays.disabled = isOnGrid;
+ wrap.classList.toggle("disabled-wrap", isOnGrid);
+ badge.style.display = isOnGrid ? "inline" : "none";
+ document.getElementById("boxBatKwh").classList.toggle("disabled-box", isOnGrid);
+ document.getElementById("boxBatAh").classList.toggle("disabled-box", isOnGrid);
+}
+
 function addCalcRow(name="",watt="",qty=1,hours=""){
  const tr=document.querySelector("#calcTable tbody").insertRow();
  tr.innerHTML=`
@@ -560,28 +750,322 @@ function calcSolar(){
   totalW += w*q;
   dailyWh += w*q*h;
  });
+
+ const mode = document.getElementById("cSystemMode").value;
+ const isOnGrid = (mode === "ongrid");
+ const panelWatt = parseFloat(document.getElementById("cPanelWatt").value) || 620;
  const dod=parseFloat(document.getElementById("cBatType").value)||0.8;
  const volt=parseFloat(document.getElementById("cSysVolt").value)||48;
  const days=parseFloat(document.getElementById("cBackupDays").value)||0.5;
 
  const totalKw = totalW/1000;
- const invKw = totalKw * 1.25; // ضریب اطمینان 25%
+ const invKw = totalKw * 1.25;
  const dailyKwh = dailyWh/1000;
- const panels = dailyWh>0 ? Math.ceil(dailyWh / (4.5 * 0.80 * 620)) : 0; // 4.5 ساعت تابش، 80% بازده، پنل 620 وات
- const batKwh = (dailyKwh * days) / (dod * 0.90); // راندمان 90% مبدل
- const batAh = (batKwh * 1000) / volt;
+ const panels = dailyWh>0 ? Math.ceil(dailyWh / (4.5 * 0.80 * panelWatt)) : 0;
 
  document.getElementById("outTotalKw").textContent = totalKw ? totalKw.toFixed(2) : "0";
  document.getElementById("outInvKw").textContent = invKw ? invKw.toFixed(2) : "0";
  document.getElementById("outDailyKwh").textContent = dailyKwh ? dailyKwh.toFixed(2) : "0";
  document.getElementById("outPanels").textContent = panels;
- document.getElementById("outBatKwh").textContent = batKwh ? batKwh.toFixed(2) : "0";
- document.getElementById("outBatAh").textContent = batAh ? Math.ceil(batAh) : "0";
- document.getElementById("outVoltLbl").textContent = volt;
+ document.getElementById("outPanelWattLbl").textContent = panelWatt;
+
+ if(isOnGrid){
+  document.getElementById("outBatKwh").textContent = "بدون باتری";
+  document.getElementById("outBatKwhUnit").textContent = "سیستم آن‌گرید (متصل به شبکه)";
+  document.getElementById("outBatAh").textContent = "ندارد";
+  document.getElementById("outBatAhUnit").textContent = "نیاز به بانک باتری نیست";
+ } else {
+  const batKwh = (dailyKwh * days) / (dod * 0.90);
+  const batAh = (batKwh * 1000) / volt;
+  document.getElementById("outBatKwh").textContent = batKwh ? batKwh.toFixed(2) : "0";
+  document.getElementById("outBatKwhUnit").textContent = "کیلووات‌ساعت (kWh اسمی)";
+  document.getElementById("outBatAh").textContent = batAh ? Math.ceil(batAh) : "0";
+  document.getElementById("outBatAhUnit").innerHTML = `آمپرساعت (در ولتاژ <span>${volt}</span> ولت)`;
+ }
  scheduleSave();
 }
 
-/* ساخت خودکار گزارش فنی ۷ بخشی مطابق نمونه برای خروجی PDF */
+/* ========================================================= */
+/* منطق بخش سوم: ردیاب خورشید و سایه‌سنجی (Sun Shadow Tracker) */
+/* ========================================================= */
+let shadowMap = null;
+let userMarker = null;
+let shadowPoints = [];
+let obstacleMarkers = [];
+let obstaclePolygon = null;
+let sunRayLine = null;
+let shadowConePoly = null;
+let polygonLocked = false;
+let currentLat = 35.6892;
+let currentLng = 51.3890;
+let userLocatedOnce = false;
+
+function initShadowMap(){
+ if(shadowMap) return;
+ const dateInput = document.getElementById("shadowDate");
+ if(!dateInput.value){
+  dateInput.value = new Date().toISOString().split("T")[0];
+ }
+
+ shadowMap = L.map("shadowMap", { zoomControl: true }).setView([currentLat, currentLng], 18);
+
+ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 20,
+  attribution: "تصاویر ماهواره‌ای"
+ }).addTo(shadowMap);
+
+ userMarker = L.circleMarker([currentLat, currentLng], {
+  radius: 8,
+  fillColor: "#2563eb",
+  color: "#ffffff",
+  weight: 3,
+  opacity: 1,
+  fillOpacity: 1
+ }).addTo(shadowMap).bindPopup("موقعیت محل نصب / شما");
+
+ shadowMap.on("click", function(e){
+  if(polygonLocked){
+   setLocationCoords(e.latlng.lat, e.latlng.lng, false);
+   return;
+  }
+  addShadowPoint(e.latlng);
+ });
+
+ updateSolarSimulation();
+}
+
+function requestUserLocation(showAlertOnFail){
+ const banner = document.getElementById("gpsBanner");
+ const bannerTxt = document.getElementById("gpsBannerText");
+
+ if(!("geolocation" in navigator)){
+  banner.style.display = "flex";
+  bannerTxt.textContent = "مرورگر شما از موقعیت‌یاب خودکار پشتیبانی نمی‌کند. می‌توانید روی نقشه نقطه موردنظر را لمس کنید.";
+  return;
+ }
+
+ banner.style.display = "flex";
+ bannerTxt.textContent = "⏳ در حال دریافت موقعیت مکانی (GPS)... در صورت خاموش بودن، لطفاً Location گوشی را روشن کنید.";
+
+ navigator.geolocation.getCurrentPosition(
+  (pos) => {
+   userLocatedOnce = true;
+   banner.style.display = "none";
+   setLocationCoords(pos.coords.latitude, pos.coords.longitude, true);
+  },
+  (err) => {
+   banner.style.display = "flex";
+   if(err.code === 1){
+    bannerTxt.textContent = "⚠️ دسترسی به موقعیت مکانی مجاز نشد. لطفاً دسترسی Location مرورگر را Allow کنید یا روی نقشه لمس کنید.";
+   } else {
+    bannerTxt.textContent = "📍 GPS گوشی خاموش است یا سیگنال دریافت نشد. لطفاً Location گوشی را روشن کرده و «تلاش مجدد GPS» را بزنید.";
+   }
+   if(showAlertOnFail){
+    alert("لطفاً موقعیت مکانی (GPS / Location) گوشی را روشن کنید و اجازه دسترسی به مرورگر بدهید.");
+   }
+  },
+  { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+ );
+}
+
+function setLocationCoords(lat, lng, centerMap){
+ currentLat = lat;
+ currentLng = lng;
+ document.getElementById("coordDisplay").textContent = `مختصات: ${lat.toFixed(5)} , ${lng.toFixed(5)}`;
+ if(userMarker){
+  userMarker.setLatLng([lat, lng]);
+ }
+ if(shadowMap && centerMap){
+  shadowMap.setView([lat, lng], 19);
+ }
+ updateSolarSimulation();
+}
+
+function addShadowPoint(latlng){
+ shadowPoints.push(latlng);
+ const m = L.circleMarker(latlng, {
+  radius: 5,
+  fillColor: "#fbbf24",
+  color: "#174b3b",
+  weight: 2,
+  fillOpacity: 1
+ }).addTo(shadowMap);
+ obstacleMarkers.push(m);
+
+ if(obstaclePolygon) shadowMap.removeLayer(obstaclePolygon);
+ if(shadowPoints.length >= 2){
+  obstaclePolygon = L.polygon(shadowPoints, {
+   color: "#fbbf24",
+   weight: 2,
+   fillColor: "#f59e0b",
+   fillOpacity: 0.35
+  }).addTo(shadowMap);
+ }
+ document.getElementById("polyStatus").value = `${shadowPoints.length} نقطه ثبت شد (برای تکمیل «تأیید نقاط» را بزنید)`;
+ updateSolarSimulation();
+}
+
+function finishShadowPolygon(){
+ if(shadowPoints.length < 2){
+  alert("ابتدا حداقل ۲ یا ۳ نقطه از محدوده مانع یا سقف را روی نقشه لمس کنید.");
+  return;
+ }
+ polygonLocked = true;
+ document.getElementById("polyStatus").value = `محدوده مانع با ${shadowPoints.length} نقطه تثبیت شد`;
+ updateSolarSimulation();
+}
+
+function clearShadowPoints(){
+ shadowPoints = [];
+ polygonLocked = false;
+ obstacleMarkers.forEach(m => shadowMap.removeLayer(m));
+ obstacleMarkers = [];
+ if(obstaclePolygon){ shadowMap.removeLayer(obstaclePolygon); obstaclePolygon = null; }
+ if(sunRayLine){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
+ if(shadowConePoly){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
+ document.getElementById("polyStatus").value = "پاک شد — روی نقشه بزنید تا نقاط جدید ثبت شود";
+}
+
+function calcSunPosition(dateObj, lat, lng){
+ const rad = Math.PI / 180;
+ const deg = 180 / Math.PI;
+
+ const start = new Date(dateObj.getFullYear(), 0, 0);
+ const diff = dateObj - start;
+ const dayOfYear = Math.floor(diff / 86400000);
+
+ const hours = dateObj.getHours() + dateObj.getMinutes()/60 + dateObj.getSeconds()/3600;
+ const tzOffset = -dateObj.getTimezoneOffset() / 60;
+
+ const gamma = (2 * Math.PI / 365) * (dayOfYear - 1 + (hours - 12) / 24);
+ const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+  - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+
+ const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+  - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma)
+  - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+
+ const timeOffset = eqTime + 4 * lng - 60 * tzOffset;
+ const tst = hours * 60 + timeOffset;
+ const ha = (tst / 4) - 180;
+
+ const latRad = lat * rad;
+ const haRad = ha * rad;
+
+ const cosZenith = Math.sin(latRad) * Math.sin(decl) + Math.cos(latRad) * Math.cos(decl) * Math.cos(haRad);
+ const zenith = Math.acos(Math.min(1, Math.max(-1, cosZenith)));
+ const elevation = 90 - zenith * deg;
+
+ let azimuth = 0;
+ const denom = Math.cos(latRad) * Math.sin(zenith);
+ if(Math.abs(denom) > 0.0001){
+  let cosAz = (Math.sin(latRad) * Math.cos(zenith) - Math.sin(decl)) / denom;
+  cosAz = Math.min(1, Math.max(-1, cosAz));
+  azimuth = Math.acos(cosAz) * deg;
+  if(ha > 0) azimuth = 360 - azimuth;
+ }
+
+ const cosHaSunrise = (Math.cos(90.833 * rad) / (Math.cos(latRad) * Math.cos(decl))) - Math.tan(latRad) * Math.tan(decl);
+ let sunriseMin = 360, sunsetMin = 1080;
+ const solarNoonMin = 720 - 4 * lng - eqTime + tzOffset * 60;
+ if(cosHaSunrise >= -1 && cosHaSunrise <= 1){
+  const haSunriseDeg = Math.acos(cosHaSunrise) * deg;
+  sunriseMin = solarNoonMin - haSunriseDeg * 4;
+  sunsetMin = solarNoonMin + haSunriseDeg * 4;
+ }
+
+ return { elevation, azimuth, sunriseMin, sunsetMin, solarNoonMin };
+}
+
+function formatMinutesToHHMM(mins){
+ if(isNaN(mins)) return "--:--";
+ let m = Math.round(mins);
+ while(m < 0) m += 1440;
+ m = m % 1440;
+ const h = Math.floor(m / 60);
+ const min = m % 60;
+ return String(h).padStart(2,"0") + ":" + String(min).padStart(2,"0");
+}
+
+function destPoint(lat, lng, bearingDeg, distanceMeters){
+ const R = 6378137;
+ const brng = bearingDeg * Math.PI / 180;
+ const lat1 = lat * Math.PI / 180;
+ const lng1 = lng * Math.PI / 180;
+ const lat2 = Math.asin(Math.sin(lat1)*Math.cos(distanceMeters/R) + Math.cos(lat1)*Math.sin(distanceMeters/R)*Math.cos(brng));
+ const lng2 = lng1 + Math.atan2(Math.sin(brng)*Math.sin(distanceMeters/R)*Math.cos(lat1), Math.cos(distanceMeters/R)-Math.sin(lat1)*Math.sin(lat2));
+ return [lat2 * 180 / Math.PI, lng2 * 180 / Math.PI];
+}
+
+function updateSolarSimulation(){
+ const dateStr = document.getElementById("shadowDate").value || new Date().toISOString().split("T")[0];
+ const sliderMins = parseInt(document.getElementById("sunTimeSlider").value, 10) || 720;
+ const obsHeight = parseFloat(document.getElementById("obstacleHeight").value) || 0;
+
+ const parts = dateStr.split("-");
+ const d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10), Math.floor(sliderMins/60), sliderMins%60, 0);
+
+ const sun = calcSunPosition(d, currentLat, currentLng);
+
+ document.getElementById("sunRiseVal").textContent = formatMinutesToHHMM(sun.sunriseMin);
+ document.getElementById("sunSetVal").textContent = formatMinutesToHHMM(sun.sunsetMin);
+ document.getElementById("sunNoonVal").textContent = formatMinutesToHHMM(sun.solarNoonMin);
+ document.getElementById("sunElevVal").textContent = sun.elevation.toFixed(1) + "°";
+ document.getElementById("sunAzimVal").textContent = sun.azimuth.toFixed(1) + "°";
+ document.getElementById("sliderTimeLabel").textContent = formatMinutesToHHMM(sliderMins);
+
+ let shadowLen = 0;
+ if(sun.elevation > 0.5 && obsHeight > 0){
+  shadowLen = obsHeight / Math.tan(sun.elevation * Math.PI / 180);
+  if(shadowLen > 200) shadowLen = 200;
+  document.getElementById("shadowLengthLabel").textContent = shadowLen.toFixed(1) + " متر";
+ } else if(sun.elevation <= 0.5){
+  document.getElementById("shadowLengthLabel").textContent = "شب / عدم تابش";
+ } else {
+  document.getElementById("shadowLengthLabel").textContent = "0.0 متر";
+ }
+
+ if(shadowMap){
+  if(sunRayLine){ shadowMap.removeLayer(sunRayLine); sunRayLine = null; }
+  if(shadowConePoly){ shadowMap.removeLayer(shadowConePoly); shadowConePoly = null; }
+
+  const centerPt = shadowPoints.length > 0
+   ? [shadowPoints.reduce((s,p)=>s+p.lat,0)/shadowPoints.length, shadowPoints.reduce((s,p)=>s+p.lng,0)/shadowPoints.length]
+   : [currentLat, currentLng];
+
+  const sunEnd = destPoint(centerPt[0], centerPt[1], sun.azimuth, 35);
+  sunRayLine = L.polyline([centerPt, sunEnd], {
+   color: "#fbbf24",
+   weight: 3,
+   dashArray: "6, 6"
+  }).addTo(shadowMap);
+
+  if(sun.elevation > 0.5 && shadowLen > 0){
+   const shadowBearing = (sun.azimuth + 180) % 360;
+   if(shadowPoints.length >= 2){
+    const shifted = shadowPoints.map(p => destPoint(p.lat, p.lng, shadowBearing, shadowLen));
+    const polyCoords = [...shadowPoints.map(p=>[p.lat,p.lng]), ...shifted.reverse()];
+    shadowConePoly = L.polygon(polyCoords, {
+     color: "#111827",
+     weight: 1,
+     fillColor: "#000000",
+     fillOpacity: 0.48
+    }).addTo(shadowMap);
+   } else {
+    const shEnd = destPoint(centerPt[0], centerPt[1], shadowBearing, shadowLen);
+    shadowConePoly = L.polyline([centerPt, shEnd], {
+     color: "#000000",
+     weight: 7,
+     opacity: 0.65
+    }).addTo(shadowMap);
+   }
+  }
+ }
+}
+
+/* ========================================================= */
+/* ساخت خودکار گزارش فنی ۷ بخشی + سایه‌سنجی برای PDF          */
+/* ========================================================= */
 function val(key){
  const el=document.querySelector('[data-key="'+key+'"]');
  if(!el) return "-";
@@ -592,7 +1076,9 @@ function generatePdfReport(){
  const f = {};
  document.querySelectorAll("[data-key]").forEach(el=> f[el.dataset.key] = el.type==="checkbox" ? el.checked : el.value);
 
- // داده‌های ماشین حساب
+ const cMode = document.getElementById("cSystemMode").value;
+ const isOnGrid = (cMode === "ongrid");
+ const cModeText = document.getElementById("cSystemMode").selectedOptions[0].text;
  const cTotalKw = document.getElementById("outTotalKw").textContent;
  const cInvKw = document.getElementById("outInvKw").textContent;
  const cDailyKwh = document.getElementById("outDailyKwh").textContent;
@@ -600,14 +1086,27 @@ function generatePdfReport(){
  const cBatKwh = document.getElementById("outBatKwh").textContent;
  const cBatAh = document.getElementById("outBatAh").textContent;
  const cVolt = document.getElementById("cSysVolt").value;
- const cBatLabel = document.getElementById("cBatType").selectedOptions[0].text;
+ const cBatLabel = isOnGrid ? "ندارد (سیستم آن‌گرید بدون باتری)" : document.getElementById("cBatType").selectedOptions[0].text;
 
- const panelWatt = parseFloat(f.panelWatt) || 620;
+ const calcPanelWatt = parseFloat(document.getElementById("cPanelWatt").value) || 620;
+ const panelWatt = parseFloat(f.panelWatt) || calcPanelWatt;
  const panelCount = parseFloat(f.panelCount) || parseFloat(cPanels) || 0;
  const totalKwp = ((panelWatt * panelCount)/1000).toFixed(2);
  const invPower = f.inverterPower || cInvKw;
 
- // ساخت ردیف‌های جدول بار از ماشین حساب
+ // داده‌های سربرگ سوم (سایه‌سنجی بدون نقشه زنده)
+ const shDate = document.getElementById("shadowDate").value || "-";
+ const shTime = document.getElementById("sliderTimeLabel").textContent;
+ const shRise = document.getElementById("sunRiseVal").textContent;
+ const shSet = document.getElementById("sunSetVal").textContent;
+ const shNoon = document.getElementById("sunNoonVal").textContent;
+ const shElev = document.getElementById("sunElevVal").textContent;
+ const shAzim = document.getElementById("sunAzimVal").textContent;
+ const shObsH = document.getElementById("obstacleHeight").value || "0";
+ const shLen = document.getElementById("shadowLengthLabel").textContent;
+ const shCoords = userLocatedOnce ? `${currentLat.toFixed(5)} , ${currentLng.toFixed(5)}` : "تنظیم دستی / پیش‌فرض";
+ const shPtsCount = shadowPoints.length > 0 ? `${shadowPoints.length} نقطه ثبت‌شده` : "نقطه‌ای ثبت نشده";
+
  let loadRowsHtml = "";
  let rowIdx = 1;
  document.querySelectorAll("#calcTable tbody tr").forEach(tr=>{
@@ -623,7 +1122,6 @@ function generatePdfReport(){
   loadRowsHtml = `<tr><td colspan="6">${val("loads")}</td></tr>`;
  }
 
- // ساخت ردیف‌های مسیر کابل
  let cableRowsHtml = "";
  let cIdx = 1;
  document.querySelectorAll("#routes tbody tr").forEach(tr=>{
@@ -635,13 +1133,41 @@ function generatePdfReport(){
   cableRowsHtml += `<tr><td>${cIdx++}</td><td>${label}</td><td>${len}</td><td>${acc}</td><td>${path}</td><td>${note}</td></tr>`;
  });
 
- // جمع‌آوری عکس‌ها برای پیوست گزارش
  let allPhotosHtml = "";
  Object.entries(photos).forEach(([grp, arr])=>{
   (arr||[]).forEach(p=>{
    allPhotosHtml += `<div class="rpt-photo-item"><img src="${p.data}"><div><b>${grp}</b>: ${p.name}</div></div>`;
   });
  });
+
+ const batKpiHtml = isOnGrid
+  ? `<div class="rpt-kpi">
+      <div class="k-lbl">وضعیت ذخیره‌ساز (باتری)</div>
+      <div class="k-val" style="font-size:11pt">بدون باتری</div>
+      <div class="k-sub">سیستم آن‌گرید (On-Grid)</div>
+     </div>`
+  : `<div class="rpt-kpi amber">
+      <div class="k-lbl">ظرفیت بانک باتری</div>
+      <div class="k-val">${cBatKwh} kWh</div>
+      <div class="k-sub">${cBatAh} Ah @ ${cVolt}V</div>
+     </div>`;
+
+ const sec4Html = isOnGrid
+  ? `<div class="rpt-sec">
+      <div class="rpt-sec-title">بخش چهارم: بررسی وضعیت ذخیره‌سازی انرژی و باتری</div>
+      <div class="rpt-box"><b>نوع سیستم انتخاب‌شده:</b> ${cModeText}
+این نیروگاه به صورت <b>متصل به شبکه (On-Grid)</b> طراحی شده و فاقد بانک باتری و تجهیزات ذخیره‌ساز است.</div>
+     </div>`
+  : `<div class="rpt-sec">
+      <div class="rpt-sec-title">بخش چهارم: محاسبه ظرفیت باتری و سناریوهای ذخیره‌سازی انرژی</div>
+      <div class="rpt-formula">E = P × t &nbsp;&nbsp;|&nbsp;&nbsp; C(Ah) = E(Wh) / (V × DoD × η)</div>
+      <table class="rpt-kv">
+       <tr><td><b>نیاز به برق پشتیبان:</b> ${val("backupNeed")}</td><td><b>مدت زمان پشتیبانی موردنیاز:</b> ${val("backupHours")}</td></tr>
+       <tr><td><b>نوع باتری مبنای محاسبه:</b> ${cBatLabel}</td><td><b>ولتاژ نامی بانک باتری:</b> ${cVolt} ولت</td></tr>
+       <tr><td><b>ظرفیت اسمی باتری موردنیاز:</b> ${cBatKwh} kWh</td><td><b>ظرفیت معادل به آمپرساعت:</b> ${cBatAh} Ah</td></tr>
+       <tr><td colspan="2"><b>مشخصات باتری ثبت‌شده / محل نصب:</b> ${val("batterySpec")} — محل نصب: ${val("batteryLocation")}</td></tr>
+      </table>
+     </div>`;
 
  const rpt = document.getElementById("pdf-report-template");
  rpt.innerHTML = `
@@ -669,20 +1195,15 @@ function generatePdfReport(){
     <div class="k-val">${cDailyKwh} kWh</div>
     <div class="k-sub">برآورد ماشین‌حساب</div>
    </div>
-   <div class="rpt-kpi amber">
-    <div class="k-lbl">ظرفیت بانک باتری</div>
-    <div class="k-val">${cBatKwh} kWh</div>
-    <div class="k-sub">${cBatAh} Ah @ ${cVolt}V</div>
-   </div>
+   ${batKpiHtml}
   </div>
 
   <table class="rpt-kv">
    <tr><td><b>نام بازدیدکننده:</b> ${val("visitor")}</td><td><b>مسئول حاضر در محل:</b> ${val("siteContact")} (${val("sitePhone")})</td></tr>
-   <tr><td><b>نوع سیستم:</b> ${val("systemType")}</td><td><b>ظرفیت مدنظر / محاسباتی:</b> ${f.capacity ? f.capacity+" kW" : totalKwp+" kWp"}</td></tr>
+   <tr><td><b>نوع سیستم:</b> ${val("systemType") !== "-" ? val("systemType") : cModeText}</td><td><b>ظرفیت مدنظر / محاسباتی:</b> ${f.capacity ? f.capacity+" kW" : totalKwp+" kWp"}</td></tr>
    <tr><td colspan="2"><b>نشانی پروژه:</b> ${val("address")}</td></tr>
   </table>
 
-  <!-- بخش اول -->
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش اول: بررسی جانمایی و آرایش فیزیکی پنل‌های خورشیدی</div>
    <div class="rpt-sub-title">۱-۱. مشخصات پنل خورشیدی</div>
@@ -716,7 +1237,6 @@ function generatePdfReport(){
    <div class="rpt-formula">ظرفیت کل DC (kWp) = تعداد پنل × توان نامی هر پنل ÷ 1000</div>
   </div>
 
-  <!-- بخش دوم -->
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش دوم: تعیین زاویه نصب (Tilt) و جهت استقرار (Azimuth)</div>
    <table class="rpt-kv">
@@ -727,12 +1247,11 @@ function generatePdfReport(){
    <div class="rpt-box">${val("projectNotes") !== "-" ? val("projectNotes") : "جهت‌گیری و زاویه نصب بر اساس موقعیت جغرافیایی، الگوی مصرف کارفرما و موانع موجود در محل بازدید تعیین گردید."}</div>
   </div>
 
-  <!-- بخش سوم -->
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش سوم: انتخاب و محاسبه ظرفیت اینورتر</div>
    <div class="rpt-sub-title">۳-۱. مشخصات اولیه اینورتر</div>
    <table class="rpt-kv">
-    <tr><td><b>نوع سیستم:</b> ${val("systemType")}</td><td><b>برند و مدل پیشنهادی:</b> ${val("inverterModel")}</td></tr>
+    <tr><td><b>نوع سیستم:</b> ${val("systemType") !== "-" ? val("systemType") : cModeText}</td><td><b>برند و مدل پیشنهادی:</b> ${val("inverterModel")}</td></tr>
     <tr><td><b>توان نامی AC (kW):</b> ${invPower}</td><td><b>نوع برق / تعداد فاز:</b> ${val("phase")}</td></tr>
    </table>
 
@@ -747,19 +1266,8 @@ function generatePdfReport(){
    </table>
   </div>
 
-  <!-- بخش چهارم -->
-  <div class="rpt-sec">
-   <div class="rpt-sec-title">بخش چهارم: محاسبه ظرفیت باتری و سناریوهای ذخیره‌سازی انرژی</div>
-   <div class="rpt-formula">E = P × t &nbsp;&nbsp;|&nbsp;&nbsp; C(Ah) = E(Wh) / (V × DoD × η)</div>
-   <table class="rpt-kv">
-    <tr><td><b>نیاز به برق پشتیبان:</b> ${val("backupNeed")}</td><td><b>مدت زمان پشتیبانی موردنیاز:</b> ${val("backupHours")}</td></tr>
-    <tr><td><b>نوع باتری مبنای محاسبه:</b> ${cBatLabel}</td><td><b>ولتاژ نامی بانک باتری:</b> ${cVolt} ولت</td></tr>
-    <tr><td><b>ظرفیت اسمی باتری موردنیاز:</b> ${cBatKwh} kWh</td><td><b>ظرفیت معادل به آمپرساعت:</b> ${cBatAh} Ah</td></tr>
-    <tr><td colspan="2"><b>مشخصات باتری ثبت‌شده / محل نصب:</b> ${val("batterySpec")} — محل نصب: ${val("batteryLocation")}</td></tr>
-   </table>
-  </div>
+  ${sec4Html}
 
-  <!-- بخش پنجم -->
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش پنجم: بررسی سیستم ارت و هم‌بندی حفاظتی</div>
    <table class="rpt-kv">
@@ -769,7 +1277,6 @@ function generatePdfReport(){
    </table>
   </div>
 
-  <!-- بخش ششم -->
   <div class="rpt-sec">
    <div class="rpt-sec-title">بخش ششم: محاسبه افت ولتاژ و تعیین سطح مقطع کابل‌ها</div>
    <div class="rpt-formula">S = (2 × L × I × ρ) / ΔV</div>
@@ -782,9 +1289,8 @@ function generatePdfReport(){
    </table>
   </div>
 
-  <!-- بخش هفتم -->
   <div class="rpt-sec">
-   <div class="rpt-sec-title">بخش هفتم: جمع‌بندی نهایی و تأیید فنی</div>
+   <div class="rpt-sec-title">بخش هفتم: جمع‌بندی نهایی، داده‌های سایه‌سنجی و تأیید فنی</div>
    <div class="rpt-sub-title">۷-۱. خلاصه مشخصات طراحی</div>
    <table class="rpt-table">
     <thead><tr><th style="width:45%">پارامتر</th><th>مقدار نهایی</th></tr></thead>
@@ -794,20 +1300,28 @@ function generatePdfReport(){
      <tr><td>زاویه Tilt / جهت Azimuth</td><td>${val("tilt")} / ${val("orientation")}</td></tr>
      <tr><td>برند و مدل اینورتر</td><td>${val("inverterModel")}</td></tr>
      <tr><td>توان نامی اینورتر (kW)</td><td>${invPower}</td></tr>
-     <tr><td>ظرفیت بانک باتری (kWh)</td><td>${cBatKwh} kWh (${cBatAh} Ah)</td></tr>
+     <tr><td>وضعیت و ظرفیت بانک باتری</td><td>${isOnGrid ? "بدون باتری (سیستم آن‌گرید)" : cBatKwh + " kWh (" + cBatAh + " Ah)"}</td></tr>
      <tr><td>وضعیت سیستم ارت</td><td>${val("earthExists")}</td></tr>
     </tbody>
    </table>
 
-   <div class="rpt-sub-title">۷-۲. موارد نیازمند اصلاح، ایمنی و تحلیل فنی</div>
+   <div class="rpt-sub-title">۷-۲. اطلاعات ردیاب خورشید و محاسبه سایه‌اندازی</div>
+   <table class="rpt-kv">
+    <tr><td><b>مختصات جغرافیایی:</b> ${shCoords}</td><td><b>تاریخ و ساعت بررسی:</b> ${shDate} — ساعت ${shTime}</td></tr>
+    <tr><td><b>طلوع / غروب آفتاب:</b> ${shRise} / ${shSet}</td><td><b>ظهر خورشیدی (Solar Noon):</b> ${shNoon}</td></tr>
+    <tr><td><b>زاویه ارتفاع (Elevation):</b> ${shElev}</td><td><b>زاویه سمت خورشید (Azimuth):</b> ${shAzim}</td></tr>
+    <tr><td><b>ارتفاع مانع / وضعیت نقاط:</b> ${shObsH} متر (${shPtsCount})</td><td><b>طول سایه محاسبه‌شده:</b> ${shLen}</td></tr>
+   </table>
+
+   <div class="rpt-sub-title">۷-۳. موارد نیازمند اصلاح، ایمنی و تحلیل فنی</div>
    <div class="rpt-box"><b>گزارش نهایی بازدید:</b> ${val("finalReport")}
 <b>موارد نامشخص و نیازمند تأیید:</b> ${val("unknowns")}
 <b>کارهای لازم قبل از نصب و ایمنی:</b> ${val("preInstallTasks")} | ${val("safetyNotes")}</div>
 
-   <div class="rpt-sub-title">۷-۳. نتیجه نهایی بررسی فنی</div>
+   <div class="rpt-sub-title">۷-۴. نتیجه نهایی بررسی فنی</div>
    <div class="rpt-verdict">وضعیت کلی پروژه: ${val("finalStatus")} &nbsp;|&nbsp; نیاز به بازدید تکمیلی: ${val("followup")}</div>
 
-   <div class="rpt-sub-title">۷-۴. تأییدکنندگان</div>
+   <div class="rpt-sub-title">۷-۵. تأییدکنندگان</div>
    <table class="rpt-signs">
     <thead>
      <tr>
@@ -834,7 +1348,7 @@ function generatePdfReport(){
 }
 
 /* ========================================================= */
-/* توابع ذخیره‌سازی و بازیابی فرم اولیه (IndexedDB)           */
+/* توابع ذخیره‌سازی و بازیابی فرم (IndexedDB)                 */
 /* ========================================================= */
 function openDB(){
  return new Promise((resolve,reject)=>{
@@ -872,6 +1386,8 @@ function collectData(){
   materials:collectRows("materials"),
   calcRows:collectCalcRows(),
   calcSettings:{
+   systemMode:document.getElementById("cSystemMode").value,
+   panelWatt:document.getElementById("cPanelWatt").value,
    batType:document.getElementById("cBatType").value,
    sysVolt:document.getElementById("cSysVolt").value,
    backupDays:document.getElementById("cBackupDays").value
@@ -900,7 +1416,11 @@ async function loadProject(){
    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
   });
   db.close();
-  if(!data)return;
+  if(!data){
+   toggleBatteryMode();
+   calcSolar();
+   return;
+  }
   Object.entries(data.fields||{}).forEach(([key,value])=>{
    const el=document.querySelector('[data-key="'+CSS.escape(key)+'"]');
    if(el){if(el.type==="checkbox")el.checked=!!value;else el.value=value??""}
@@ -909,6 +1429,8 @@ async function loadProject(){
   restoreRows("routes",data.routes||[]);
   restoreRows("materials",data.materials||[]);
   if(data.calcSettings){
+   document.getElementById("cSystemMode").value=data.calcSettings.systemMode||"ongrid";
+   document.getElementById("cPanelWatt").value=data.calcSettings.panelWatt||"620";
    document.getElementById("cBatType").value=data.calcSettings.batType||"0.8";
    document.getElementById("cSysVolt").value=data.calcSettings.sysVolt||"48";
    document.getElementById("cBackupDays").value=data.calcSettings.backupDays||"0.5";
@@ -917,9 +1439,14 @@ async function loadProject(){
    document.querySelector("#calcTable tbody").innerHTML="";
    data.calcRows.forEach(r=>addCalcRow(r.name,r.watt,r.qty,r.hours));
   }
+  toggleBatteryMode();
   calcSolar();
   renderAllPhotos();setStatus("اطلاعات قبلی بارگذاری شد");
- }catch(e){setStatus("بارگذاری اطلاعات قبلی ممکن نشد")}
+ }catch(e){
+  toggleBatteryMode();
+  calcSolar();
+  setStatus("بارگذاری اطلاعات قبلی ممکن نشد");
+ }
 }
 function restoreRows(id,rows){
  const body=document.querySelector("#"+id+" tbody");
@@ -1059,7 +1586,6 @@ if ('serviceWorker' in navigator) {
  });
 }
 
-// بررسی وضعیت فعال بودن لینک از فایل status.json (برای کنترل دسترسی توسط سازنده)
 async function checkAccessStatus() {
  try {
   const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1072,7 +1598,6 @@ async function checkAccessStatus() {
    localStorage.removeItem('pvsyst_alirezaghn_locked');
   }
  } catch (e) {
-  // در حالت آفلاین، اگر قبلاً قفل نشده باشد، برنامه عادی کار می‌کند
   const savedLock = localStorage.getItem('pvsyst_alirezaghn_locked');
   if (savedLock) lockApp(savedLock);
  }
